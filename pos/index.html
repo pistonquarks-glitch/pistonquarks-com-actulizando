@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pistón POS Universal — Terminal Transaccional Cognitiva</title>
+  <meta name="description" content="Pistón POS Universal AI Edition. Facturación por voz, cerebro multi-proveedor, ingesta masiva de Excel y seguridad zero-trust.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep:       #050505;
+      --bg-card:       #0a0a0e;
+      --bg-card-2:     #0f0f14;
+      --border-fine:   #18181c;
+      --border-hover:  #2a2a35;
+      --text-primary:  #f0f0f4;
+      --text-secondary:#8a8a9e;
+      --text-muted:    #55556a;
+      --accent-emerald:    #10b981;
+      --accent-emerald-dim: rgba(16,185,129,0.1);
+      --accent-emerald-glow: rgba(16,185,129,0.35);
+      --accent-slate:      #94a3b8;
+      --accent-slate-dim:  rgba(148,163,184,0.1);
+      --accent-cyan:   #00e5ff;
+      --accent-cyan-dim: rgba(0,229,255,0.12);
+      --font-sans: 'Outfit', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 14px;
+      --radius-lg: 20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: rgba(5,5,5,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-fine);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo {
+      width: 48px; height: 48px; border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 0 20px rgba(0,229,255,0.4);
+    }
+    .nav-name { font-weight: 700; font-size: 1rem; letter-spacing: 0.5px; }
+    .nav-name span { color: var(--accent-cyan); }
+    .nav-badge {
+      font-family: var(--font-mono); font-size: 0.6rem;
+      background: var(--accent-emerald-dim); color: var(--accent-emerald);
+      border: 1px solid rgba(16,185,129,0.25); padding: 3px 8px;
+      border-radius: 20px; letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent-emerald), #059669);
+      color: #08080b;
+      border: none; padding: 9px 22px; border-radius: 8px;
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.8rem;
+      cursor: pointer; letter-spacing: 0.5px;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .nav-cta:hover { background: #34d399; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(16,185,129,0.3); }
+
+    #hero {
+      min-height: 100vh;
+      padding: 100px 5% 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::after {
+      content: "";
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(16,185,129,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-emerald);
+      letter-spacing: 3px; text-transform: uppercase;
+      background: var(--accent-emerald-dim); border: 1px solid rgba(16,185,129,0.2);
+      display: inline-block; padding: 6px 14px; border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .hero-h1 {
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero-h1 .line-accent { color: var(--accent-emerald); }
+    .hero-body {
+      font-size: 1.1rem; color: var(--text-secondary);
+      line-height: 1.7; max-width: 520px; margin-bottom: 40px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-emerald), #059669);
+      color: #08080b;
+      border: none; padding: 14px 32px; border-radius: var(--radius);
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; letter-spacing: 0.5px;
+      transition: all 0.25s;
+    }
+    .btn-primary:hover { background: #34d399; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(16,185,129,0.35); }
+    .btn-secondary {
+      background: transparent; color: var(--text-primary);
+      border: 1px solid var(--border-hover); padding: 14px 32px;
+      border-radius: var(--radius); font-family: var(--font-sans);
+      font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-secondary:hover { border-color: var(--accent-emerald); color: var(--accent-emerald); }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+      margin-top: 48px; padding-top: 40px;
+      border-top: 1px solid var(--border-fine);
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: var(--font-mono); font-size: 2rem; font-weight: 700;
+      color: var(--accent-emerald); line-height: 1;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.5px; }
+
+    .hero-visual {
+      position: relative; border-radius: var(--radius-lg);
+      overflow: hidden; border: 1px solid rgba(255,255,255,0.04);
+      background: rgba(15, 15, 20, 0.25);
+      backdrop-filter: blur(50px) saturate(120%);
+      -webkit-backdrop-filter: blur(50px) saturate(120%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 40px 100px rgba(0,0,0,0.8), 0 0 80px rgba(16,185,129,0.12);
+      min-height: 450px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-visual:hover {
+      transform: translateY(-5px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 50px 120px rgba(0,0,0,0.9), 0 0 100px rgba(16,185,129,0.2);
+    }
+    .hero-visual-content { text-align: center; padding: 40px; position: relative; }
+    .hero-visual-icon { font-size: 4rem; margin-bottom: 20px; position: relative; display: inline-block; }
+
+    /* MICROPHONE PULSE ANIMATION */
+    .mic-pulse {
+      animation: pulse-emerald 2s ease-in-out infinite;
+      display: inline-block;
+    }
+    @keyframes pulse-emerald {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16,185,129,0.4); }
+      50% { transform: scale(1.08); box-shadow: 0 0 30px 10px rgba(16,185,129,0.15); }
+    }
+    .mic-ring {
+      position: absolute; top: 50%; left: 50%;
+      width: 100px; height: 100px;
+      border: 1px solid rgba(16,185,129,0.15);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: ring-expand 2.5s ease-out infinite;
+    }
+    .mic-ring:nth-child(2) { animation-delay: 0.8s; }
+    .mic-ring:nth-child(3) { animation-delay: 1.6s; }
+    @keyframes ring-expand {
+      0% { width: 80px; height: 80px; opacity: 0.6; }
+      100% { width: 180px; height: 180px; opacity: 0; }
+    }
+
+    .hero-visual h3 { font-size: 1.3rem; color: var(--accent-emerald); font-weight: 700; margin-bottom: 8px; }
+    .hero-visual p { font-size: 0.9rem; color: var(--text-secondary); max-width: 360px; margin: 0 auto; line-height: 1.5; }
+    .hero-visual-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: rgba(5,5,5,0.85); backdrop-filter: blur(10px);
+      border: 1px solid rgba(16,185,129,0.25); border-radius: 8px;
+      padding: 8px 14px; font-family: var(--font-mono); font-size: 0.65rem;
+      color: var(--accent-emerald); letter-spacing: 1px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; background: var(--accent-emerald);
+      border-radius: 50%; animation: pulse-anim 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-anim { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+
+    .section-tag {
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent-emerald);
+      letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-tag::before { content: ""; width: 24px; height: 1px; background: var(--accent-emerald); }
+    .section-h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800;
+      letter-spacing: -0.02em; margin-bottom: 8px;
+    }
+    .section-sub { font-size: 1rem; color: var(--text-secondary); margin-bottom: 48px; }
+
+    /* BENTO GRID */
+    #diferenciadores {
+      padding: 100px 5%;
+      background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-card) 50%, var(--bg-deep) 100%);
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+    }
+    .bento-cell {
+      background: rgba(10, 10, 15, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-lg); padding: 40px 36px;
+      backdrop-filter: blur(40px) saturate(150%);
+      -webkit-backdrop-filter: blur(40px) saturate(150%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 30px 60px rgba(0,0,0,0.6);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative; overflow: hidden;
+    }
+    .bento-cell::before {
+      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .bento-cell:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(16,185,129,0.4);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 40px 80px rgba(0,0,0,0.8), 0 0 40px rgba(16,185,129,0.15);
+    }
+    .bento-cell.feature-voice { border-top: 3px solid var(--accent-emerald); }
+    .bento-cell.feature-brain { border-top: 3px solid var(--accent-slate); }
+    .bento-cell.feature-brain:hover { border-color: var(--accent-slate); box-shadow: 0 20px 60px rgba(148,163,184,0.08); }
+    .bento-cell.feature-excel,
+    .bento-cell.feature-security { border-top: 3px solid var(--accent-emerald); }
+
+    .bento-icon { font-size: 2.2rem; margin-bottom: 16px; display: inline-block; }
+    .bento-cell h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 12px; }
+    .bento-cell p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
+    .bento-cell .bento-copy { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
+    .bento-cell .bento-copy strong { color: var(--text-primary); }
+    .bento-badge {
+      display: inline-block;
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+      font-weight: 700;
+    }
+    .bento-badge.emerald { background: var(--accent-emerald-dim); color: var(--accent-emerald); border: 1px solid rgba(16,185,129,0.2); }
+    .bento-badge.slate { background: var(--accent-slate-dim); color: var(--accent-slate); border: 1px solid rgba(148,163,184,0.2); }
+
+    /* TECH SPECS */
+    #especificaciones { padding: 100px 5%; }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .spec-card {
+      background: var(--bg-card-2); border: 1px solid var(--border-fine);
+      border-radius: var(--radius); padding: 24px 22px;
+      text-align: center; transition: border-color 0.3s;
+    }
+    .spec-card:hover { border-color: var(--accent-emerald); }
+    .spec-icon { font-size: 2rem; margin-bottom: 12px; }
+    .spec-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .spec-card p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4; }
+
+    /* CROSS SELL */
+    #cross-sell { padding: 80px 5%; }
+    .cross-box {
+      background: rgba(10, 10, 15, 0.4); border: 1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(30px);
+      border-radius: var(--radius-lg); padding: 60px 48px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .cross-box h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 12px; }
+    .cross-box p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 28px; max-width: 560px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+    .cross-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .cross-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg-card-2); border: 1px solid var(--border-fine);
+      border-radius: var(--radius); padding: 14px 24px;
+      color: var(--text-primary); text-decoration: none;
+      font-weight: 600; font-size: 0.88rem;
+      transition: all 0.25s;
+    }
+    .cross-link:hover { border-color: var(--accent-emerald); color: var(--accent-emerald); transform: translateY(-2px); }
+
+    /* CTA */
+    #cta-pos { padding: 100px 5%; }
+    .cta-pos-box {
+      background: rgba(15, 15, 20, 0.4); border: 1px solid rgba(255,255,255,0.04);
+      border-radius: var(--radius-lg); padding: 80px 60px;
+      text-align: center;
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 40px 80px rgba(0,0,0,0.7);
+      position: relative; overflow: hidden;
+    }
+    .cta-pos-box::before {
+      content: "";
+      position: absolute; top: -150px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(16,185,129,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-pos-box h2 { font-size: 2rem; font-weight: 900; margin-bottom: 12px; }
+    .cta-pos-box p { font-size: 1rem; color: var(--text-secondary); margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    footer {
+      border-top: 1px solid var(--border-fine);
+      padding: 60px 5% 40px;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+    }
+    .footer-brand p { font-size: 0.83rem; color: var(--text-secondary); margin-top: 12px; line-height: 1.6; max-width: 280px; }
+    .footer-col h4 { font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { font-size: 0.83rem; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--accent-cyan); }
+    .footer-bottom {
+      border-top: 1px solid var(--border-fine);
+      padding: 20px 5%; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem; color: var(--text-muted);
+    }
+    .footer-bottom a { color: var(--accent-cyan); text-decoration: none; }
+
+    @media (max-width: 1024px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .specs-grid { grid-template-columns: 1fr 1fr; }
+      footer { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      footer { grid-template-columns: 1fr; }
+      .cta-pos-box, .cross-box { padding: 32px 24px; }
+      .specs-grid { grid-template-columns: 1fr; }
+    }
+
+    #toast {
+      position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+      background: var(--bg-card-2); border: 1px solid rgba(16,185,129,0.3);
+      color: var(--accent-emerald); padding: 14px 24px; border-radius: var(--radius);
+      font-size: 0.85rem; font-family: var(--font-mono);
+      transform: translateY(100px); opacity: 0;
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+      pointer-events: none; max-width: 320px;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(4,4,6,0.85); backdrop-filter: blur(16px);
+      z-index: 1000; display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal-content {
+      background: var(--bg-card); border: 1px solid var(--border-fine);
+      width: 90%; max-width: 540px; border-radius: var(--radius-lg);
+      padding: 40px; position: relative; overflow-y: auto;
+      transform: scale(0.95) translateY(20px); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 50px rgba(0,229,255,0.03);
+    }
+    .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+    .modal-close {
+      position: absolute; top: 20px; right: 20px; background: transparent;
+      border: 1px solid var(--border-fine); color: var(--text-secondary);
+      width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .modal-close:hover { background: var(--accent-emerald-dim); color: var(--accent-emerald); border-color: var(--accent-emerald); transform: rotate(90deg); }
+    .modal-badge {
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 1.5px;
+      color: var(--accent-cyan); background: var(--accent-cyan-dim);
+      border: 1px solid rgba(0,229,255,0.2); display: inline-block;
+      padding: 4px 10px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .modal-header h2 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .modal-header p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.5; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); letter-spacing: 0.5px; text-transform: uppercase; }
+    .form-group input {
+      background: var(--bg-deep); border: 1px solid var(--border-fine);
+      color: var(--text-primary); padding: 12px 16px; border-radius: 8px;
+      font-family: var(--font-sans); font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus { border-color: var(--accent-emerald); }
+    .submit-btn {
+      width: 100%; background: linear-gradient(135deg, var(--accent-emerald), #059669);
+      color: #08080b;
+      border: none; padding: 14px; border-radius: 8px;
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; letter-spacing: 0.5px; margin-top: 10px; transition: all 0.2s;
+    }
+    .submit-btn:hover { background: #34d399; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(16,185,129,0.25); }
+    .form-success-msg { text-align: center; padding: 20px 0; }
+    .success-icon {
+      width: 64px; height: 64px; background: var(--accent-emerald-dim);
+      border: 1px solid rgba(16,185,129,0.2); color: var(--accent-emerald);
+      font-size: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .form-success-msg h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; }
+    .form-success-msg p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+  </style>
+</head>
+<body>
+<div id="toast">⚡ Solicitud enviada</div>
+<div id="contactModal" class="modal-overlay" onclick="closeContactModalOnOverlay(event)">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeContactModal()">&times;</button>
+    <div id="modalFormContent">
+      <div class="modal-header">
+        <span class="modal-badge">CONTACTO POS</span>
+        <h2 id="modalTitle">Solicitar Demo</h2>
+        <p id="modalSubtitle">Descubre cómo Pistón POS Universal puede transformar tu facturación con IA.</p>
+      </div>
+      <form id="contactForm" onsubmit="submitContactForm(event)">
+        <input type="hidden" id="formInterest" name="interest" value="">
+        <div class="form-group">
+          <label for="formName">Nombre completo</label>
+          <input type="text" id="formName" name="name" placeholder="Ej. Juan Pérez" required>
+        </div>
+        <div class="form-group">
+          <label for="formCompany">Empresa</label>
+          <input type="text" id="formCompany" name="company" placeholder="Ej. Comercial R&S S.A.C." required>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="formEmail">Correo corporativo</label>
+            <input type="email" id="formEmail" name="email" placeholder="juan@empresa.com" required>
+          </div>
+          <div class="form-group">
+            <label for="formPhone">Teléfono</label>
+            <input type="tel" id="formPhone" name="phone" placeholder="+51 987 654 321" required>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Solicitar Demo Gratuita →</button>
+      </form>
+    </div>
+    <div id="formSuccess" class="form-success-msg" style="display: none;">
+      <div class="success-icon">✓</div>
+      <h3>Solicitud Enviada</h3>
+      <p>Un ingeniero de soluciones POS se comunicará contigo en las próximas 2 horas hábiles.</p>
+      <button class="btn-primary" onclick="closeContactModal()" style="margin-top: 20px; width: 100%;">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <a class="nav-brand" href="/">
+    <img src="/assets/logo.png" alt="Pistón Quarks" class="nav-logo">
+    <span class="nav-name">PISTÓN <span>QUARKS</span></span>
+    <span class="nav-badge">POS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#diferenciadores">Diferenciadores</a></li>
+    <li><a href="#especificaciones">Ficha Técnica</a></li>
+    <li><a href="#cta-pos">Demo</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openContactModal('POS - Demo General')">Solicitar Demo →</button>
+</nav>
+
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-tag">🧠 Terminal Transaccional Cognitiva</div>
+    <h1 class="hero-h1">
+      Pistón POS Universal.<br>
+      <span class="line-accent">Habla. Vende. Factura.</span>
+    </h1>
+    <p class="hero-body">
+      No es una caja registradora. Es una Terminal Transaccional Cognitiva. Funciona por voz — "Vendí 2 kilos de pecanas y me pagaron por Yape" — y la IA deduce stock, dinero y base de datos en milisegundos.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('diferenciadores').scrollIntoView({behavior:'smooth'})">Ver Diferenciadores →</button>
+      <button class="btn-secondary" onclick="document.getElementById('cta-pos').scrollIntoView({behavior:'smooth'})">Solicitar Demo</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">0.3s</div>
+        <div class="stat-label">Respuesta por voz</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Precisión IA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$0</div>
+        <div class="stat-label">OPEX en IA local</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-content">
+      <div class="hero-visual-icon">
+        <div class="mic-pulse">🎤</div>
+        <div class="mic-ring"></div>
+        <div class="mic-ring"></div>
+        <div class="mic-ring"></div>
+      </div>
+      <div class="hero-visual-badge">
+        <div class="pulse-dot"></div>
+        IA ESCUCHANDO
+      </div>
+      <h3>Factura por Voz</h3>
+      <p>Di "Vendí 2 kilos de pecanas por Yape" y el sistema deduce stock, registra el pago y genera el comprobante. Sin teclados. Sin clicks.</p>
+    </div>
+  </div>
+</section>
+<section id="diferenciadores">
+  <div class="section-tag">Diferenciadores Clave</div>
+  <h2 class="section-h2">Cuatro innovaciones. Un solo sistema.</h2>
+  <p class="section-sub">Pistón POS Universal no es un POS tradicional. Es una plataforma cognitiva que entiende lenguaje natural, aprende de tus datos y se adapta a tu negocio.</p>
+
+  <div class="bento-grid">
+    <div class="bento-cell feature-voice">
+      <div class="bento-icon">🎤</div>
+      <h3>Facturación por Lenguaje Natural y Voz</h3>
+      <p class="bento-copy">
+        "<strong>Vendí 2 kilos de pecanas y me pagaron por Yape</strong>" — dices esto y la IA deduce stock, dinero y base de datos en <strong>milisegundos</strong>.
+      </p>
+      <span class="bento-badge emerald">Lenguaje Natural</span>
+    </div>
+
+    <div class="bento-cell feature-brain">
+      <div class="bento-icon">🧠</div>
+      <h3>Cerebro Multi-Proveedor</h3>
+      <p class="bento-copy">
+        <strong>Gemini Nativo</strong> + OpenRouter. Sin vendor lock-in. El modelo más inteligente gana. Cada transacción se rutea al mejor intérprete disponible.
+      </p>
+      <span class="bento-badge slate">Multi-Modelo</span>
+    </div>
+
+    <div class="bento-cell feature-excel">
+      <div class="bento-icon">📊</div>
+      <h3>Ingesta Masiva de Excel</h3>
+      <p class="bento-copy">
+        <strong>Arrastra tu inventario completo. 10,000 filas en segundos. Sin Mapping. Sin Dolor.</strong> La IA entiende la estructura de tu archivo y lo incorpora a la base de datos transaccional al instante.
+      </p>
+      <span class="bento-badge emerald">Ingesta Rápida</span>
+    </div>
+
+    <div class="bento-cell feature-security">
+      <div class="bento-icon">🔐</div>
+      <h3>Seguridad y Trazabilidad</h3>
+      <p class="bento-copy">
+        Sistema de <strong>PIN de 6 dígitos</strong> e historial auditable por usuario. Cada transacción queda firmada con marca de agua criptográfica. Zero-Trust nativo.
+      </p>
+      <span class="bento-badge emerald">Zero-Trust</span>
+    </div>
+  </div>
+</section>
+<section id="especificaciones">
+  <div class="section-tag">Ficha Técnica</div>
+  <h2 class="section-h2">Arquitectura del Sistema.</h2>
+  <p class="section-sub">Construido sobre una pila tecnológica soberana que ejecuta IA local sin depender de conexión externa.</p>
+
+  <div class="specs-grid">
+    <div class="spec-card">
+      <div class="spec-icon">🤖</div>
+      <h4>Modelo Gemini 2.5 Flash</h4>
+      <p>Inferencia local. Sin round-trips a la nube. $0 por consulta.</p>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon">🎙️</div>
+      <h4>STT / TTS Local</h4>
+      <p>Whisper + Edge Speech. Reconocimiento de voz offline con latencia cero.</p>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon">🗄️</div>
+      <h4>Base de Datos Cifrada</h4>
+      <p>SQLite con AES-256 en reposo. Tus datos nunca salen de tu hardware.</p>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon">🔌</div>
+      <h4>API REST / GraphQL</h4>
+      <p>Integración con cualquier ERP. Endpoints abiertos para desarrollo custom.</p>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon">📄</div>
+      <h4>Exportación Multi-Formato</h4>
+      <p>PDF, XLS, XML SUNAT. Facturación electrónica peruana lista desde el día 1.</p>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon">👤</div>
+      <h4>Multi-Usuario con PIN</h4>
+      <p>Hasta 50 perfiles simultáneos. Control de acceso granular por rol.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cross-sell">
+  <div class="cross-box">
+    <h2>¿Tu negocio crece <span style="color: var(--accent-emerald);">demasiado rápido</span>?</h2>
+    <p>Conecta Pistón POS Universal con nuestras infraestructuras B2B y escala tu operación sin límites. Desde la energía que alimenta tu negocio hasta la logística que lo conecta con el mundo.</p>
+    <div class="cross-links">
+      <a href="/importaciones/" class="cross-link">🌐 Importaciones B2B →</a>
+      <a href="/energia/" class="cross-link">⚡ Soluciones de Energía →</a>
+    </div>
+  </div>
+</section>
+
+<section id="cta-pos">
+  <div class="cta-pos-box">
+    <h2>¿Listo para facturar <span style="color: var(--accent-emerald);">con la voz</span>?</h2>
+    <p>Solicita una demo personalizada y descubre cómo Pistón POS Universal puede transformar tu punto de venta en 48 horas.</p>
+    <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+      <button class="btn-primary" onclick="openContactModal('POS - Demo Personalizada')" style="font-size: 1rem; padding: 16px 40px;">Solicitar Demo →</button>
+      <button class="btn-secondary" onclick="showToast('Descargando ficha técnica del POS...')" style="font-size: 1rem; padding: 16px 40px;">Descargar Ficha Técnica</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <img src="/assets/logo.png" alt="Pistón Quarks" style="height:36px;width:36px;border-radius:6px;">
+      <strong style="font-size:1rem">PISTÓN <span style="color:var(--accent-cyan)">QUARKS</span></strong>
+    </div>
+    <p>Terminal Transaccional Cognitiva para empresas peruanas y latinoamericanas.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Producto</h4>
+    <ul>
+      <li><a href="#diferenciadores">Diferenciadores</a></li>
+      <li><a href="#especificaciones">Ficha Técnica</a></li>
+      <li><a href="#cta-pos">Demo</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Compañía</h4>
+    <ul>
+      <li><a href="/">Store Principal</a></li>
+      <li><a href="#">Pistón Quarks</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Infraestructura</h4>
+    <ul>
+      <li><a href="/energia/">Energía</a></li>
+      <li><a href="/importaciones/">Importaciones</a></li>
+      <li><a href="/impresion-3d/">Impresión 3D</a></li>
+      <li><a href="/medicina/">Medicina Digital</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 Pistón Quarks · Cristian Rony Valverde V. · Lima, Perú</span>
+  <span><a href="/">pistonquarks.store</a></span>
+</div>
+
+<script>
+  var toastTimeout;
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = '\u26a1 ' + msg;
+    t.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(function() { t.classList.remove('show'); }, 3500);
+  }
+
+  function openContactModal(interest) {
+    document.getElementById('formInterest').value = interest || '';
+    document.getElementById('modalTitle').textContent = 'Solicitar Demo POS';
+    if (interest) {
+      document.getElementById('modalSubtitle').innerHTML = 'Interés en: <strong style="color: var(--accent-emerald);">' + interest + '</strong>. Te contactaremos pronto.';
+    }
+    document.getElementById('contactForm').reset();
+    document.getElementById('modalFormContent').style.display = 'block';
+    document.getElementById('formSuccess').style.display = 'none';
+    document.getElementById('contactModal').classList.add('active');
+  }
+
+  function closeContactModal() {
+    document.getElementById('contactModal').classList.remove('active');
+  }
+
+  function closeContactModalOnOverlay(e) {
+    if (e.target === document.getElementById('contactModal')) { closeContactModal(); }
+  }
+
+  function submitContactForm(e) {
+    e.preventDefault();
+    var name = document.getElementById('formName').value;
+    var company = document.getElementById('formCompany').value;
+    var email = document.getElementById('formEmail').value;
+    var phone = document.getElementById('formPhone').value;
+    var interest = document.getElementById('formInterest').value;
+    console.log('POS Lead:', { name: name, company: company, email: email, phone: phone, interest: interest });
+    document.getElementById('modalFormContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    showToast('¡Solicitud de demo recibida!');
+  }
+</script>
+</body>
+</html>

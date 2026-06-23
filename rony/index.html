@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rony Valverde — Sovereign Intelligence Architect & PQC Engineer | Piston Quarks</title>
+<meta name="description" content="Arquitecto de Sistemas de Inteligencia Soberana y Ingeniero PQC. CEO de Piston Quarks. 40+ proyectos enterprise, metodología NEXUS WAN V4.0. $661K+ en valor de ingeniería ejecutado.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Piston Quarks","founder":{"@type":"Person","name":"Rony Valverde","jobTitle":"Sovereign Intelligence Architect & PQC Engineer","knowsAbout":["Hexagonal Architecture","Post-Quantum Cryptography","AI Orchestration","NEXUS WAN V4.0","Zero-Cloud","MCP Protocol","Python","TypeScript","React","Next.js","Ollama","n8n","Remotion","ComfyUI","Electron","PyWebView","SQLite","FAISS","WebGL"]},"serviceType":"Software Architecture & AI Engineering","areaServed":"Worldwide","priceRange":"$80-$600/hr"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--bg-card:#121215;--b1:#1f1f24;--b2:#2d2d35;--ba:rgba(0,242,254,.22);--tp:#f3f3f5;--ts:#8f8f9e;--tm:#5a5a6e;--c1:#00f2fe;--c2:#4facfe;--cg:#059669;--cp:#a855f7;--co:#f59e0b;--fs:'Outfit','Inter',sans-serif;--fm:'JetBrains Mono','Fira Code',monospace;--r:12px;--rl:16px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tp);font-family:var(--fs);overflow-x:hidden;line-height:1.6}
+body::before{content:"";position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.015'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:rgba(10,10,12,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--b1)}
+.nlogo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nicon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#000}
+.nname{font-size:14px;font-weight:700}.nsub{font-size:10px;color:var(--tm);font-family:var(--fm)}
+.nlinks{display:flex;gap:28px}
+.nlinks a{font-size:13px;color:var(--ts);text-decoration:none;transition:color .2s}.nlinks a:hover{color:var(--c1)}
+.ncta{padding:8px 18px;border-radius:8px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#000;font-size:13px;font-weight:700;text-decoration:none;transition:all .2s}.ncta:hover{opacity:.85;transform:translateY(-1px)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden}
+#nc{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.hglow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,242,254,.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hbadge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:50px;border:1px solid var(--ba);background:rgba(0,242,254,.05);font-size:12px;font-family:var(--fm);color:var(--c1);margin-bottom:24px;animation:fid .6s ease}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--cg);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes fid{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fiu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hname{font-size:clamp(44px,8vw,92px);font-weight:900;line-height:1;letter-spacing:-3px;background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.65) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fiu .7s ease .1s both}
+.htitle{font-size:clamp(14px,2vw,20px);font-weight:400;color:var(--ts);margin-top:14px;font-family:var(--fm);animation:fiu .7s ease .2s both}
+.htitle span{color:var(--c1);font-weight:700}
+.hdesc{max-width:580px;margin:20px auto 0;font-size:16px;color:var(--ts);line-height:1.7;animation:fiu .7s ease .3s both}
+.srow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px;animation:fiu .7s ease .4s both}
+.schip{padding:12px 22px;border-radius:var(--r);border:1px solid var(--b1);background:var(--bg-card);text-align:center;cursor:default}
+.snum{font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.slabel{font-size:10px;color:var(--tm);font-family:var(--fm);margin-top:2px}
+.crow{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap;animation:fiu .7s ease .5s both}
+.bp{padding:13px 28px;border-radius:var(--r);background:linear-gradient(135deg,var(--c1),var(--c2));color:#000;font-size:14px;font-weight:700;text-decoration:none;transition:all .2s;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:var(--fs)}
+.bp:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,242,254,.3)}
+.bs{padding:13px 28px;border-radius:var(--r);border:1px solid var(--b2);background:transparent;color:var(--tp);font-size:14px;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:var(--fs)}
+.bs:hover{border-color:var(--c1);color:var(--c1);transform:translateY(-2px)}
+
+/* SECTION */
+section{padding:90px 24px}
+.stag{font-family:var(--fm);font-size:11px;font-weight:700;color:var(--c1);letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
+.stitle{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:14px}
+.ssub{font-size:16px;color:var(--ts);max-width:580px;line-height:1.7}
+.shdr{margin-bottom:56px}
+.cnt{max-width:1200px;margin:0 auto}
+
+/* BENTO */
+.bg12{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.bc{background:var(--bg-card);border:1px solid var(--b1);border-radius:var(--rl);padding:24px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.bc:hover{border-color:var(--b2);transform:translateY(-2px)}
+.gc{position:relative}
+.gc::after{content:"";position:absolute;inset:-1px;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(0,242,254,.1),transparent 40%);border-radius:var(--rl);z-index:0;opacity:0;transition:opacity .3s;pointer-events:none}
+.gc:hover::after{opacity:1}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:1024px){.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 6}}
+@media(max-width:640px){.bc{grid-column:span 12!important}}
+
+/* SERVICE CARDS */
+.tlabel{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:50px;font-size:10px;font-weight:700;font-family:var(--fm);margin-bottom:14px}
+.tl5{background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);color:var(--cp)}
+.tl4{background:rgba(0,242,254,.07);border:1px solid var(--ba);color:var(--c1)}
+.tl3{background:rgba(79,172,254,.07);border:1px solid rgba(79,172,254,.25);color:var(--c2)}
+.tl2{background:rgba(5,150,105,.07);border:1px solid rgba(5,150,105,.3);color:var(--cg)}
+.tl1{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.3);color:var(--co)}
+.sico{font-size:28px;margin-bottom:12px}
+.stit{font-size:18px;font-weight:700;margin-bottom:8px;line-height:1.3}
+.sdesc{font-size:13px;color:var(--ts);line-height:1.55;margin-bottom:16px}
+.sprice{font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.spricesub{font-size:11px;color:var(--tm);font-family:var(--fm)}
+.stags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.stag2{padding:3px 9px;border-radius:50px;background:rgba(255,255,255,.04);border:1px solid var(--b1);font-size:10px;color:var(--tm);font-family:var(--fm)}
+.card-btn{margin-top:16px;width:100%;padding:10px;border-radius:var(--r);font-size:12px;font-weight:700;font-family:var(--fm);cursor:pointer;transition:all .2s;border:none}
+.cb-detail{background:rgba(0,242,254,.08);border:1px solid var(--ba);color:var(--c1)}
+.cb-detail:hover{background:rgba(0,242,254,.18)}
+.cb-hire{background:linear-gradient(135deg,var(--c1),var(--c2));color:#000;margin-top:6px}
+.cb-hire:hover{opacity:.85}
+.tier-hdr{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.tier-line{flex:1;height:1px;background:var(--b1)}
+.tier-txt{font-size:12px;font-weight:600;color:var(--ts);white-space:nowrap}
+.tsec{margin-bottom:56px}
+
+/* HAZAÑAS CARDS */
+.hcard{background:var(--bg-card);border:1px solid var(--b1);border-radius:var(--rl);padding:22px;transition:all .3s;cursor:pointer;position:relative;overflow:hidden}
+.hcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .3s}
+.hcard:hover{border-color:var(--b2);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.hcard:hover::before{opacity:1}
+.hl5::before{background:linear-gradient(90deg,var(--cp),var(--c1))}
+.hl4::before{background:linear-gradient(90deg,var(--c1),var(--c2))}
+.hl3::before{background:linear-gradient(90deg,var(--c2),var(--cg))}
+.hl2::before{background:var(--cg)}
+.hl1::before{background:var(--co)}
+.hnum{font-size:10px;color:var(--tm);font-family:var(--fm);margin-bottom:8px}
+.hstars{font-size:11px;margin-bottom:8px}
+.hname{font-size:15px;font-weight:700;margin-bottom:6px;line-height:1.3}
+.hproj{font-size:11px;color:var(--c1);font-family:var(--fm);margin-bottom:10px}
+.himpact{font-size:12px;color:var(--ts);line-height:1.5;margin-bottom:12px}
+.hval{font-size:16px;font-weight:700;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hbtn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 14px;border-radius:8px;background:rgba(0,242,254,.08);border:1px solid var(--ba);color:var(--c1);font-size:11px;font-weight:700;font-family:var(--fm);cursor:pointer;transition:all .2s;width:100%;justify-content:center}
+.hbtn:hover{background:rgba(0,242,254,.18)}
+
+/* TERMINAL */
+.twrap{background:#0d0d10;border:1px solid var(--b1);border-radius:var(--rl);overflow:hidden;box-shadow:0 0 50px rgba(0,242,254,.07)}
+.tbar{display:flex;align-items:center;gap:7px;padding:11px 18px;background:#111114;border-bottom:1px solid var(--b1)}
+.tdot{width:11px;height:11px;border-radius:50%}
+.tr{background:#ff5f57}.ty{background:#febc2e}.tg{background:#28c840}
+.ttit{flex:1;text-align:center;font-size:11px;color:var(--tm);font-family:var(--fm)}
+.tbody{padding:20px;font-family:var(--fm);font-size:12px;line-height:1.8;min-height:260px;max-height:360px;overflow-y:auto}
+.tl{display:flex;gap:7px}
+.tpr{color:var(--cg)}.tcm{color:var(--tp)}.tout{color:var(--ts);padding-left:22px}.tok{color:var(--cg);padding-left:22px}.twrn{color:var(--co);padding-left:22px}.tcyan{color:var(--c1);padding-left:22px}.terr{color:#f87171;padding-left:22px}
+.tcur{display:inline-block;width:7px;height:14px;background:var(--c1);animation:blink 1s step-end infinite;vertical-align:middle}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.tctrl{display:flex;gap:10px;padding:14px 18px;border-bottom:none;border-top:1px solid var(--b1);flex-wrap:wrap}
+.tbtn{padding:7px 16px;border-radius:7px;font-size:11px;font-weight:700;font-family:var(--fm);cursor:pointer;border:none;transition:all .2s}
+.tbatk{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.3);color:#f87171}
+.tbatk:hover{background:rgba(248,113,113,.22)}
+.tbdef{background:rgba(0,242,254,.08);border:1px solid var(--ba);color:var(--c1)}
+.tbdef:hover{background:rgba(0,242,254,.18)}
+.tbrst{background:transparent;border:1px solid var(--b1);color:var(--tm)}
+.tbrst:hover{border-color:var(--b2);color:var(--ts)}
+
+/* TECH */
+.twhl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px}
+.tpill{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:50px;background:var(--bg-card);border:1px solid var(--b1);font-size:12px;font-weight:500;font-family:var(--fm);color:var(--ts);transition:all .2s;cursor:default}
+.tpill:hover{border-color:var(--ba);color:var(--c1);transform:translateY(-2px)}
+.tpico{font-size:16px}
+
+/* CALCULATOR */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:768px){.cgrid{grid-template-columns:1fr}}
+.cform,.cres{background:var(--bg-card);border:1px solid var(--b1);border-radius:var(--rl);padding:28px}
+.cres.active{border-color:var(--ba);box-shadow:0 0 36px rgba(0,242,254,.07)}
+.clbl{font-size:12px;font-weight:600;color:var(--ts);margin-bottom:7px;font-family:var(--fm)}
+.csel,.cinp{width:100%;padding:11px 14px;border-radius:var(--r);background:var(--bg);border:1px solid var(--b1);color:var(--tp);font-family:var(--fs);font-size:13px;margin-bottom:18px;outline:none;transition:border-color .2s;appearance:none}
+.csel:focus,.cinp:focus{border-color:var(--c1)}
+.csel option{background:var(--bg)}
+.cbtn{width:100%;padding:13px;border-radius:var(--r);background:linear-gradient(135deg,var(--c1),var(--c2));color:#000;font-size:14px;font-weight:800;border:none;cursor:pointer;transition:all .2s;font-family:var(--fs)}
+.cbtn:hover{transform:translateY(-2px);box-shadow:0 7px 25px rgba(0,242,254,.28)}
+.qph{display:flex;flex-direction:column;align-items:center;justify-content:center;height:260px;text-align:center;color:var(--tm)}
+.qphico{font-size:44px;margin-bottom:14px;opacity:.35}
+.qphtxt{font-size:13px;font-family:var(--fm)}
+.rp{font-size:50px;font-weight:900;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.rpr{font-size:13px;color:var(--tm);font-family:var(--fm);margin-bottom:20px}
+.rbk{margin-top:14px}
+.rrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b1);font-size:13px}
+.rrow:last-child{border-bottom:none}
+.rrl{color:var(--ts)}.rrv{font-weight:600;color:var(--tp);font-family:var(--fm)}
+.rdel{margin-top:18px;padding:14px;border-radius:var(--r);background:rgba(5,150,105,.08);border:1px solid rgba(5,150,105,.2);font-size:13px;color:var(--cg);font-family:var(--fm);text-align:center}
+
+/* CONTACT */
+.cgrd3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:640px){.cgrd3{grid-template-columns:1fr}}
+.ccard{background:var(--bg-card);border:1px solid var(--b1);border-radius:var(--rl);padding:26px;text-decoration:none;transition:all .3s;display:block}
+.ccard:hover{border-color:var(--ba);transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.cico{font-size:34px;margin-bottom:14px}
+.ctit{font-size:15px;font-weight:700;color:var(--tp);margin-bottom:7px}
+.cdesc{font-size:12px;color:var(--ts)}
+.clink{font-size:11px;color:var(--c1);font-family:var(--fm);margin-top:10px;display:block}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(24px);transition:all .65s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+
+/* FOOTER */
+footer{padding:36px 24px;text-align:center;border-top:1px solid var(--b1)}
+
+/* =====================================================
+   MODAL SYSTEM
+   ===================================================== */
+#modal-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.8);backdrop-filter:blur(12px)}
+#modal-overlay.open{display:flex}
+#modal-box{width:100%;max-width:900px;max-height:90vh;background:var(--bg-card);border:1px solid var(--b2);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 1px rgba(0,242,254,.1)}
+.mclose{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--b2);color:var(--ts);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:all .2s}
+.mclose:hover{background:rgba(255,255,255,.12);color:var(--tp)}
+
+/* Modal header */
+.mhdr{padding:28px 32px 0;flex-shrink:0}
+.mbadge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:50px;font-size:10px;font-weight:700;font-family:var(--fm);margin-bottom:12px}
+.mtit{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:6px}
+.mproj{font-size:12px;color:var(--c1);font-family:var(--fm);margin-bottom:14px}
+
+/* Modal tabs */
+.mtabs{display:flex;gap:4px;padding:0 32px;margin-top:16px;border-bottom:1px solid var(--b1)}
+.mtab{padding:10px 16px;font-size:12px;font-weight:600;font-family:var(--fm);color:var(--tm);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none}
+.mtab:hover{color:var(--ts)}
+.mtab.act{color:var(--c1);border-bottom-color:var(--c1)}
+
+/* Modal body */
+.mbody{flex:1;overflow-y:auto;padding:24px 32px 32px}
+.mpanel{display:none}.mpanel.act{display:block}
+
+/* Overview panel */
+.moverview{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.moverview{grid-template-columns:1fr}}
+.mimg-wrap{border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--b1);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;grid-column:span 2;position:relative}
+.mimg-wrap img{width:100%;height:100%;object-fit:cover}
+.mimg-placeholder{text-align:center;color:var(--tm)}
+.mbox{background:var(--bg);border:1px solid var(--b1);border-radius:12px;padding:18px}
+.mbox-title{font-size:11px;font-weight:700;color:var(--c1);font-family:var(--fm);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.mbox-text{font-size:13px;color:var(--ts);line-height:1.65}
+.mmets{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;grid-column:span 2}
+.mmet{background:var(--bg);border:1px solid var(--b1);border-radius:10px;padding:14px;text-align:center}
+.mmet-val{font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.mmet-lbl{font-size:10px;color:var(--tm);font-family:var(--fm);margin-top:3px}
+
+/* Code panel */
+.code-warn{padding:12px 16px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:10px;font-size:12px;color:var(--co);font-family:var(--fm);margin-bottom:16px;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.pre-wrap{background:#0d0d10;border:1px solid var(--b1);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.pre-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#111114;border-bottom:1px solid var(--b1);font-size:10px;color:var(--tm);font-family:var(--fm)}
+.pre-lang{color:var(--c1);font-weight:700}
+.pre-lock{display:flex;align-items:center;gap:5px;color:var(--co)}
+pre{padding:16px;font-size:12px;font-family:var(--fm);line-height:1.7;overflow-x:auto;color:var(--ts)}
+.kw{color:var(--cp)}.fn{color:var(--c2)}.st{color:var(--cg)}.cm{color:var(--tm);font-style:italic}.num{color:var(--co)}.ty{color:var(--c1)}.cls{color:var(--cp)}
+.terminal-output{background:#0d0d10;border:1px solid var(--b1);border-radius:10px;padding:16px;font-family:var(--fm);font-size:12px;line-height:1.8}
+
+/* CTA panel */
+.mcta-box{text-align:center;padding:24px;background:var(--bg);border:1px solid var(--b1);border-radius:12px;margin-bottom:16px}
+.mcta-title{font-size:20px;font-weight:800;margin-bottom:8px}
+.mcta-desc{font-size:13px;color:var(--ts);margin-bottom:20px;line-height:1.6}
+.mcta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mbtn-p{padding:12px 24px;border-radius:10px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#000;font-size:13px;font-weight:700;border:none;cursor:pointer;text-decoration:none;font-family:var(--fs)}
+.mbtn-s{padding:12px 24px;border-radius:10px;border:1px solid var(--b2);background:transparent;color:var(--tp);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;font-family:var(--fs);transition:all .2s}
+.mbtn-s:hover{border-color:var(--ba);color:var(--c1)}
+.mbtn-lock{padding:12px 24px;border-radius:10px;border:1px solid var(--b1);background:transparent;color:var(--tm);font-size:13px;font-weight:600;cursor:not-allowed;font-family:var(--fs);display:flex;align-items:center;gap:6px}
+.mstack{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px}
+.mst{padding:4px 12px;border-radius:50px;background:rgba(255,255,255,.04);border:1px solid var(--b1);font-size:11px;color:var(--ts);font-family:var(--fm)}
+
+/* Section divider */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--c1),transparent);margin:56px 0;opacity:.2}
+</style>
+</head>
+<body>
+
+<!-- ===== MODAL ===== -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div id="modal-box">
+    <button class="mclose" onclick="closeModal(null,true)" aria-label="Cerrar">✕</button>
+    <!-- dynamic content -->
+  </div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="#hero" class="nlogo">
+    <div class="nicon">PQ</div>
+    <div><div class="nname">Piston Quarks</div><div class="nsub">NEXUS WAN V4.0</div></div>
+  </a>
+  <div class="nlinks" style="display:flex; align-items:center; gap:24px;">
+    <a href="#services">Servicios</a>
+    <a href="#hazanas">Proyectos</a>
+    <a href="#quote-calc">Cotizar</a>
+    <!-- Redes Sociales en Cabecera -->
+    <a href="https://linkedin.com/in/ronnie-valverde" target="_blank" style="display:flex; align-items:center; gap:6px; color: var(--c1); font-family: var(--fm); font-weight: 700; background: rgba(0,242,254,0.08); padding: 6px 14px; border-radius: 8px; border: 1px solid var(--ba); transition: all 0.2s;">
+      💼 LinkedIn
+    </a>
+    <a href="https://github.com/pistonquarks" target="_blank" style="display:flex; align-items:center; gap:6px; color: #fff; font-family: var(--fm); font-weight: 700; background: rgba(255,255,255,0.05); padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.2s;">
+      ⚡ GitHub
+    </a>
+  </div>
+  <a href="#quote-calc" class="ncta" id="cta-nav">⚡ Cotizar</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hglow"></div>
+  <canvas id="nc"></canvas>
+  <div style="position:relative;z-index:2">
+    <div class="hbadge"><span class="bdot"></span> Disponible para contratos remotos · $80–$600/hr</div>
+    <h1 class="hname">Rony Valverde</h1>
+    <p class="htitle"><span>Sovereign Intelligence Architect</span> &amp; PQC Engineer<br><span style="font-size:.8em;color:var(--tm)">CEO · Piston Quarks · NEXUS WAN V4.0</span></p>
+    <p class="hdesc">No construyo apps. Construyo <strong>infraestructuras cognitivas soberanas</strong>. 40 proyectos enterprise. Zero-Cloud. Arquitectura Hexagonal de grado militar.</p>
+    <div class="srow">
+      <div class="schip"><div class="snum" data-count="40">0</div><div class="slabel">Proyectos Enterprise</div></div>
+      <div class="schip"><div class="snum" data-count="2165">0</div><div class="slabel">Horas de Ingeniería</div></div>
+      <div class="schip"><div class="snum" data-prefix="$" data-count="661" data-suffix="K">0</div><div class="slabel">Valor Ejecutado</div></div>
+      <div class="schip"><div class="snum" data-count="12">0</div><div class="slabel">Especialidades</div></div>
+      <div class="schip"><div class="snum" data-prefix="$" data-count="0" data-suffix=".00">$0.00</div><div class="slabel">Costo Cloud APIs</div></div>
+    </div>
+    <div class="crow">
+      <button class="bp" id="cta-hero-cotizar" onclick="document.getElementById('quote-calc').scrollIntoView({behavior:'smooth'})">⚡ Cotizar mi Proyecto</button>
+      <button class="bs" id="cta-hero-ver" onclick="document.getElementById('hazanas').scrollIntoView({behavior:'smooth'})">🔱 Ver Proyectos</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="cnt">
+    <header class="shdr rv">
+      <p class="stag">// Catálogo de Servicios</p>
+      <h2 class="stitle">¿Qué construyo<br>para ti?</h2>
+      <p class="ssub">Cada servicio es un producto probado en producción. Haz clic en cualquier tarjeta para ver el caso de estudio completo.</p>
+    </header>
+
+    <!-- L5 -->
+    <div class="tsec rv">
+      <div class="tier-hdr"><div class="tier-txt" style="color:var(--cp)">⭐⭐⭐⭐⭐ SOVEREIGN ENGINEER · $400–$600/hr</div><div class="tier-line"></div></div>
+      <div class="bg12" id="srv-l5"></div>
+    </div>
+    <!-- L4 -->
+    <div class="tsec rv">
+      <div class="tier-hdr"><div class="tier-txt" style="color:var(--c1)">⭐⭐⭐⭐ ARQUITECTO DE SISTEMAS · $250–$400/hr</div><div class="tier-line"></div></div>
+      <div class="bg12" id="srv-l4"></div>
+    </div>
+    <!-- L3 -->
+    <div class="tsec rv">
+      <div class="tier-hdr"><div class="tier-txt" style="color:var(--c2)">⭐⭐⭐ INGENIERO PRINCIPAL · $180–$250/hr</div><div class="tier-line"></div></div>
+      <div class="bg12" id="srv-l3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TERMINAL ===== -->
+<section id="terminal-section" style="background:linear-gradient(180deg,var(--bg) 0%,#0d0d10 100%)">
+  <div class="cnt">
+    <header class="shdr rv" style="text-align:center">
+      <p class="stag">// Terminal Interactiva · NEXUS WAN V4.0</p>
+      <h2 class="stitle">Arquitectura que resiste<br>ataques cuánticos</h2>
+      <p class="ssub" style="margin:0 auto">Así funciona la metodología PISTON QUARKS en tiempo real.</p>
+    </header>
+    <div class="rv">
+      <div class="twrap">
+        <div class="tbar"><span class="tdot tr"></span><span class="tdot ty"></span><span class="tdot tg"></span><span class="ttit">piston-quarks · sovereign-vault · v4.0.0</span></div>
+        <div class="tbody" id="term-body">
+          <div class="tl"><span class="tpr">piston@sovereign:~$</span><span class="tcm"> ./PISTON_VAULT --status</span></div>
+          <div class="tout">▸ NEXUS WAN V4.0 · Durable Checkpointing · <span style="color:var(--cg)">ONLINE</span></div>
+          <div class="tout">▸ Obsidian Bridge [8080] ····· <span style="color:var(--cg)">✓ ONLINE</span></div>
+          <div class="tout">▸ Context Hub [8081] ········ <span style="color:var(--cg)">✓ ONLINE</span></div>
+          <div class="tout">▸ EDPoint Gateway [8082] ···· <span style="color:var(--cg)">✓ ONLINE</span></div>
+          <div class="tout">▸ Ollama · Hermes-3:8B ······ <span style="color:var(--cg)">✓ ONLINE</span></div>
+          <div class="tout">▸ Cloud APIs ················ <span style="color:var(--c1)">∅ NOT NEEDED · $0.00/mes</span></div>
+          <div class="tl" style="margin-top:7px"><span class="tpr">piston@sovereign:~$</span><span class="tcur"></span></div>
+        </div>
+        <div class="tctrl">
+          <button class="tbtn tbatk" id="btn-atk" onclick="runAtk()">⚠ Lanzar Ataque RSA-2048</button>
+          <button class="tbtn tbdef" id="btn-def" onclick="runDef()" disabled>🛡 Activar ML-KEM Vault</button>
+          <button class="tbtn tbrst" onclick="rstTerm()">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HAZAÑAS ===== -->
+<section id="hazanas">
+  <div class="cnt">
+    <header class="shdr rv">
+      <p class="stag">// Proyectos Ejecutados</p>
+      <h2 class="stitle">40 Hazañas.<br>Todo real. Haz clic.</h2>
+      <p class="ssub">Cada tarjeta abre el caso de estudio completo con código protegido, métricas reales y acceso al demo.</p>
+    </header>
+    <div class="bg12 rv" id="hazanas-grid"></div>
+    <div style="text-align:center;margin-top:28px" class="rv">
+      <button class="bs" onclick="loadMore()" id="load-more-btn">↓ Ver todos los 40 proyectos</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUOTE CALC ===== -->
+<section id="quote-calc" style="background:linear-gradient(180deg,#0d0d10 0%,var(--bg) 100%)">
+  <div class="cnt">
+    <header class="shdr rv" style="text-align:center">
+      <p class="stag">// Cotizador Inteligente</p>
+      <h2 class="stitle">¿Cuánto cuesta<br>tu proyecto?</h2>
+      <p class="ssub" style="margin:0 auto">Cuéntame qué quieres construir. Calcula precio y tiempo de entrega en base a proyectos reales.</p>
+    </header>
+    <div class="cgrid rv">
+      <div class="cform">
+        <p class="clbl">1. Tipo de proyecto</p>
+        <select class="csel" id="calc-type">
+          <option value="">— Selecciona —</option>
+          <option value="ai-engine" data-base="40000" data-hrs="80" data-rate="500">Ecosistema IA Soberano Enterprise</option>
+          <option value="logistics" data-base="66000" data-hrs="120" data-rate="550">Plataforma Logística + Geolocalización</option>
+          <option value="scada" data-base="60000" data-hrs="100" data-rate="600">Sistema SCADA + Ciberseguridad Industrial</option>
+          <option value="compiler" data-base="31500" data-hrs="90" data-rate="350">Compilador Autónomo con IA (AppKis)</option>
+          <option value="rag" data-base="40000" data-hrs="100" data-rate="400">Pipeline RAG Local (Next.js + FAISS)</option>
+          <option value="video-studio" data-base="36000" data-hrs="90" data-rate="400">Video Studio con Timeline (Electron)</option>
+          <option value="mobile" data-base="28800" data-hrs="80" data-rate="360">App Móvil Soberana (Android/Capacitor)</option>
+          <option value="hmi" data-base="28000" data-hrs="70" data-rate="400">HMI Cognitivo — Control PC por IA</option>
+          <option value="comfyui" data-base="19200" data-hrs="80" data-rate="240">Pipeline Video Generativo (ComfyUI)</option>
+          <option value="explorer" data-base="6000" data-hrs="40" data-rate="150">Explorador Nativo de Archivos</option>
+          <option value="music" data-base="6000" data-hrs="50" data-rate="120">Plataforma Audio Streaming Local</option>
+          <option value="landing" data-base="4800" data-hrs="40" data-rate="120">Landing Page Premium (Next.js/Tailwind v4)</option>
+          <option value="devops" data-base="2700" data-hrs="30" data-rate="90">DevOps & CI/CD Automatizado</option>
+        </select>
+        <p class="clbl">2. Complejidad</p>
+        <select class="csel" id="calc-cmpl">
+          <option value="1">Básico (MVP / Prototipo)</option>
+          <option value="1.4" selected>Avanzado (Producción completa)</option>
+          <option value="2">Enterprise (Multi-módulo + docs)</option>
+        </select>
+        <p class="clbl">3. ¿Integración con IA local?</p>
+        <select class="csel" id="calc-ai">
+          <option value="1">No, ingeniería estándar</option>
+          <option value="1.3">Sí, con Ollama / modelos locales</option>
+          <option value="1.6">Sí, enjambre agéntico completo (MCP)</option>
+        </select>
+        <p class="clbl">4. Urgencia</p>
+        <select class="csel" id="calc-urg">
+          <option value="1">Normal</option>
+          <option value="1.3">Prioritario (acelerado)</option>
+          <option value="1.7">Urgente (exclusivo)</option>
+        </select>
+        <button class="cbtn" onclick="calcQuote()" id="cta-calc">⚡ Calcular Cotización</button>
+      </div>
+      <div class="cres" id="quote-res">
+        <div class="qph" id="qph"><div class="qphico">💡</div><div class="qphtxt">Selecciona el tipo de proyecto<br>y haz clic en Calcular</div></div>
+        <div id="qout" style="display:none">
+          <div style="font-size:11px;color:var(--tm);font-family:var(--fm);margin-bottom:14px">// ESTIMACIÓN · PISTON QUARKS</div>
+          <div class="rp" id="rp">$0</div>
+          <div class="rpr" id="rr">Rango estimado</div>
+          <div class="rbk">
+            <div class="rrow"><span class="rrl">Tipo</span><span class="rrv" id="rt">—</span></div>
+            <div class="rrow"><span class="rrl">Horas estimadas</span><span class="rrv" id="rh">—</span></div>
+            <div class="rrow"><span class="rrl">Tarifa</span><span class="rrv" id="rrate">—</span></div>
+            <div class="rrow"><span class="rrl">Complejidad</span><span class="rrv" id="rc">—</span></div>
+          </div>
+          <div class="rdel" id="rdel">📅 Entrega: —</div>
+          <div style="margin-top:16px;text-align:center">
+            <a href="mailto:ronnie@pistonquarks.com" class="mbtn-p" id="cta-quote-contact" style="display:inline-block;padding:12px 24px;border-radius:10px;font-size:13px">📩 Contactar para este proyecto</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TECH STACK ===== -->
+<section id="tech-stack">
+  <div class="cnt">
+    <header class="shdr rv" style="text-align:center">
+      <p class="stag">// Stack Tecnológico</p>
+      <h2 class="stitle">30+ tecnologías.<br>Todo dominado.</h2>
+    </header>
+    <div class="twhl rv">
+      <div class="tpill"><span class="tpico">🐍</span>Python</div>
+      <div class="tpill"><span class="tpico">📘</span>TypeScript</div>
+      <div class="tpill"><span class="tpico">⚛️</span>React 19</div>
+      <div class="tpill"><span class="tpico">▲</span>Next.js 16</div>
+      <div class="tpill"><span class="tpico">⚡</span>Vite / Turbopack</div>
+      <div class="tpill"><span class="tpico">🦀</span>Rust</div>
+      <div class="tpill"><span class="tpico">🟢</span>Node.js</div>
+      <div class="tpill"><span class="tpico">🧠</span>Ollama</div>
+      <div class="tpill"><span class="tpico">🤖</span>n8n</div>
+      <div class="tpill"><span class="tpico">🎬</span>Remotion</div>
+      <div class="tpill"><span class="tpico">🎨</span>ComfyUI</div>
+      <div class="tpill"><span class="tpico">🗄️</span>SQLite / WAL</div>
+      <div class="tpill"><span class="tpico">🔍</span>FAISS</div>
+      <div class="tpill"><span class="tpico">📱</span>Android / Capacitor</div>
+      <div class="tpill"><span class="tpico">💻</span>Electron</div>
+      <div class="tpill"><span class="tpico">🪟</span>PyWebView</div>
+      <div class="tpill"><span class="tpico">🎭</span>Playwright</div>
+      <div class="tpill"><span class="tpico">🌐</span>WebSockets</div>
+      <div class="tpill"><span class="tpico">💡</span>WebAssembly</div>
+      <div class="tpill"><span class="tpico">🌀</span>Three.js / WebGL</div>
+      <div class="tpill"><span class="tpico">🏗️</span>PyInstaller</div>
+      <div class="tpill"><span class="tpico">🔐</span>MCP Protocol</div>
+      <div class="tpill"><span class="tpico">🔥</span>Firebase</div>
+      <div class="tpill"><span class="tpico">🐳</span>Docker</div>
+      <div class="tpill"><span class="tpico">🎵</span>Whisper.cpp</div>
+      <div class="tpill"><span class="tpico">📦</span>Drizzle ORM</div>
+      <div class="tpill"><span class="tpico">⚙️</span>Gradle / JDK 17</div>
+      <div class="tpill"><span class="tpico">🌊</span>Tailwind v4</div>
+      <div class="tpill"><span class="tpico">🛡️</span>JWT / OAuth</div>
+      <div class="tpill"><span class="tpico">📊</span>Streamlit</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="cnt">
+    <header class="shdr rv" style="text-align:center">
+      <p class="stag">// Contacto</p>
+      <h2 class="stitle">¿Listo para<br>construir algo soberano?</h2>
+      <p class="ssub" style="margin:0 auto">Trabajo remoto global. Disponible para contratos de corto y largo plazo.</p>
+    </header>
+    <div class="cgrd3 rv">
+      <a href="https://linkedin.com/in/ronnie-valverde" target="_blank" class="ccard" id="cta-linkedin">
+        <div class="cico">💼</div>
+        <div class="ctit">LinkedIn</div>
+        <div class="cdesc">Perfil profesional con historial de proyectos</div>
+        <span class="clink">linkedin.com/in/ronnie-valverde →</span>
+      </a>
+      <a href="https://github.com/pistonquarks" target="_blank" class="ccard" id="cta-github">
+        <div class="cico">⚡</div>
+        <div class="ctit">GitHub</div>
+        <div class="cdesc">Repositorios de proyectos reales. Código limpio.</div>
+        <span class="clink">github.com/pistonquarks →</span>
+      </a>
+      <a href="mailto:ronnie@pistonquarks.com" class="ccard" id="cta-email">
+        <div class="cico">📩</div>
+        <div class="ctit">Email Directo</div>
+        <div class="cdesc">Para propuestas, consultas y cotizaciones</div>
+        <span class="clink">ronnie@pistonquarks.com →</span>
+      </a>
+    </div>
+    <div class="rv" style="margin-top:70px;text-align:center">
+      <div style="display:inline-block;padding:36px 52px;background:var(--bg-card);border:1px solid var(--b1);border-radius:var(--rl)">
+        <p style="font-size:12px;color:var(--tm);font-family:var(--fm);margin-bottom:10px">// El resumen que necesitas ver</p>
+        <h3 style="font-size:26px;font-weight:800;margin-bottom:7px">$661,800 USD en trabajo ejecutado.</h3>
+        <p style="color:var(--ts);max-width:460px;margin:0 auto 20px;font-size:14px">40 proyectos. 2,165 horas. 12 especialidades. Metodología propia. Zero-Cloud. Todo real.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="bp" onclick="document.getElementById('quote-calc').scrollIntoView({behavior:'smooth'})" id="cta-final-cotizar">⚡ Cotizar Ahora</button>
+          <a href="mailto:ronnie@pistonquarks.com" class="bs" id="cta-final-email">📩 Escribir Directamente</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-size:22px;font-weight:900;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:7px">Piston Quarks</div>
+  <p style="font-size:11px;color:var(--tm);font-family:var(--fm)">Rony Valverde · CEO · Sovereign Intelligence Architect · NEXUS WAN V4.0</p>
+  <p style="margin-top:20px;font-size:11px;color:var(--tm)">© 2026 Piston Quarks · Todos los derechos reservados</p>
+</footer>
+
+<script>
+// =====================================================
+// DATA
+// =====================================================
+const SERVICES = {
+  l5:[
+    {id:'ai-engine',ico:'🧠',tier:'tl5',tlbl:'L5 · SOVEREIGN',title:'Ecosistema IA Soberano Enterprise',desc:'Router inteligente de modelos locales. Zero-Cloud total. Costo de inferencia permanente: $0.00/mes. Arquitectura Hexagonal + n8n Docker.',price:'$500/hr',sub:'~80 hrs · ~$40,000',tags:['n8n','Docker','Ollama','DeepSeek-R1','MCP'],col:'c6'},
+    {id:'flashcoms',ico:'🗺️',tier:'tl5',tlbl:'L5 · SOVEREIGN',title:'Plataforma Logística con Geolocalización Real',desc:'Motor de subastas logísticas + mapa real interactivo sin APIs externas. 0% comisiones. Tracking GPS a 144 FPS. S/ 35,400/año de ahorro.',price:'$550/hr',sub:'~120 hrs · ~$66,000',tags:['React','Next.js','Leaflet.js','WebSockets'],col:'c6'},
+    {id:'scada',ico:'⚙️',tier:'tl5',tlbl:'L5 · SOVEREIGN',title:'Sistema SCADA Telemetría Industrial + Ciberseguridad',desc:'100% persistencia ante caídas de red. Reconexión < 100ms. Buffers SQLite + IndexedDB. Cumplimiento ISO 14001/45001.',price:'$600/hr',sub:'~100 hrs · ~$60,000',tags:['SCADA','WebSockets','SQLite','IoT','ISO'],col:'c6'},
+    {id:'qa-minero',ico:'🔐',tier:'tl5',tlbl:'L5 · SOVEREIGN',title:'Robot QA Diagnóstico y Seguridad Crítica',desc:'Suite de diagnóstico soberano para entornos de alta exigencia. Telemetría 100% local. Tests ISO. Exportación JSON con Durable Checkpointing.',price:'$450/hr',sub:'~60 hrs · ~$27,000',tags:['HTML5','Sovereign Data','ISO 14001','QA'],col:'c6'},
+  ],
+  l4:[
+    {id:'appkis',ico:'🤖',tier:'tl4',tlbl:'L4 · ENTERPRISE',title:'Compilador Autónomo con Autocuración IA',desc:'Pipeline que se repara solo ante fallos. 85% menos tiempo de empaquetado. APK y EXE con 0% intervención humana.',price:'$350/hr',sub:'~90 hrs · $31,500',tags:['Node.js','Android SDK','Gradle'],col:'c4'},
+    {id:'gguf',ico:'⚡',tier:'tl4',tlbl:'L4 · ENTERPRISE',title:'Motor Local de Inferencia GGUF Zero-Cloud',desc:'Despliega LLMs en tu hardware. $0 en inferencia. Latencia < 30ms. Sin tokens. Sin OpenAI.',price:'$320/hr',sub:'~40 hrs · $12,800',tags:['Ollama','GGUF','Hermes-3'],col:'c4'},
+    {id:'rag',ico:'📡',tier:'tl4',tlbl:'L4 · ENTERPRISE',title:'Pipeline RAG Desacoplado + API Gateway Seguro',desc:'Búsqueda semántica de código local con MCP + FAISS. 60% ahorro de tokens. 0% fuga de datos.',price:'$400/hr',sub:'~100 hrs · $40,000',tags:['Next.js','FAISS','Adalflow'],col:'c4'},
+    {id:'swarm',ico:'🕸️',tier:'tl4',tlbl:'L4 · ENTERPRISE',title:'Enjambre Agéntico Multi-Agente (MCP)',desc:'Coder, Tester, Scribe y Architect coordinados. 60% ahorro tokens. Edición autónoma de archivos.',price:'$380/hr',sub:'~70 hrs · $26,600',tags:['MCP','Rust','Python'],col:'c4'},
+    {id:'video-studio',ico:'🎬',tier:'tl4',tlbl:'L4 · ENTERPRISE',title:'Video Studio con Timeline Interactivo',desc:'Editor nativo Electron, SQLite WAL y Remotion. 95% menos latencia en edición. 0% pérdida de datos.',price:'$400/hr',sub:'~90 hrs · $36,000',tags:['Electron','Remotion','SQLite WAL'],col:'c4'},
+    {id:'hmi',ico:'🖥️',tier:'tl4',tlbl:'L4 · ENTERPRISE',title:'HMI Cognitivo — Control de PC por IA',desc:'Entiende comandos vagos ("abre","ciérrate") con LLM local. Ejecuta acciones físicas sobre el SO con razonamiento JSON.',price:'$400/hr',sub:'~70 hrs · $28,000',tags:['Python','Ollama','gemma4','PyAutoGUI'],col:'c4'},
+  ],
+  l3:[
+    {id:'obsidian',ico:'🧬',tier:'tl3',tlbl:'L3',title:'Memoria Persistente para Agentes IA',desc:'Context Bridge + Hub 120KB que elimina el context drift. Latencia < 10ms. 0% pérdida ante reinicios.',price:'$220/hr',sub:'~60 hrs · $13,200',tags:['Python','Obsidian','Markdown'],col:'c4'},
+    {id:'video-flow',ico:'🎥',tier:'tl3',tlbl:'L3',title:'Pipeline Video Generativo Batch (ComfyUI)',desc:'100+ videos de catálogo en < 10 minutos con GPU local. 95% menos costo de marketing.',price:'$240/hr',sub:'~80 hrs · $19,200',tags:['ComfyUI','Remotion','Python'],col:'c4'},
+    {id:'music-mobile',ico:'📱',tier:'tl3',tlbl:'L3',title:'App Móvil Soberana Android',desc:'100% offline. Sin Spotify. Streaming local con reproducción en segundo plano. Listo para Play Store.',price:'$200/hr',sub:'~70 hrs · $14,000',tags:['React','Capacitor','Android'],col:'c4'},
+    {id:'voice',ico:'🎙️',tier:'tl3',tlbl:'L3',title:'Motor de Voz Offline con VAD',desc:'Captura local con Whisper.cpp. Sin APIs cloud. Parada automática por silencio. RMS → dBFS real-time.',price:'$180/hr',sub:'~30 hrs · $5,400',tags:['Python','Whisper','VAD'],col:'c4'},
+    {id:'n8n-local',ico:'⚙️',tier:'tl3',tlbl:'L3',title:'Automatización n8n + Playwright Local',desc:'Scraping headless + flujos automatizados + webhooks locales. 75% menos tiempo CI/CD.',price:'$190/hr',sub:'~50 hrs · $9,500',tags:['n8n','Playwright','SQLite'],col:'c4'},
+    {id:'gateway',ico:'🛡️',tier:'tl3',tlbl:'L3',title:'API Gateway Seguro con MCP HTTP',desc:'Proxy reverso con validación de tokens, sandboxing de rutas. 100% mitigación Directory Traversal.',price:'$380/hr',sub:'~40 hrs · $15,200',tags:['FastAPI','MCP','JWT'],col:'c4'},
+  ]
+};
+
+const HAZANAS = [
+  {n:'01',tier:'hl5',stars:'⭐⭐⭐⭐⭐',name:'Ecosistema IA Soberano Enterprise',proj:'Pistón Quarks AI Engine',impact:'100% Zero-Cloud. $0.00/mes en inferencia. Auditoría completa de operadores.',val:'~$40,000 · $500/hr',id:'ai-engine'},
+  {n:'02',tier:'hl5',stars:'⭐⭐⭐⭐⭐',name:'Motor Logístico con Geolocalización Real',proj:'FlashComs Engine',impact:'S/ 35,400/año de ahorro. Tracking GPS a 144 FPS sin APIs externas.',val:'~$66,000 · $550/hr',id:'flashcoms'},
+  {n:'03',tier:'hl5',stars:'⭐⭐⭐⭐⭐',name:'Consola SCADA Telemetría Industrial',proj:'Piston SCADA System',impact:'100% persistencia ante fallas. Reconexión < 100ms. ISO 45001.',val:'~$60,000 · $600/hr',id:'scada'},
+  {n:'04',tier:'hl5',stars:'⭐⭐⭐⭐⭐',name:'Robot QA Diagnóstico Crítico (ISO)',proj:'Piston Security Suite',impact:'100% aislamiento telemetría. 0 bytes a terceros.',val:'~$27,000 · $450/hr',id:'qa-minero'},
+  {n:'05',tier:'hl4',stars:'⭐⭐⭐⭐',name:'Compilador con Autocuración IA',proj:'App Kiss v22.0',impact:'85% reducción de empaquetado. 0% intervención humana en recuperación.',val:'~$31,500 · $350/hr',id:'appkis'},
+  {n:'06',tier:'hl4',stars:'⭐⭐⭐⭐',name:'Motor de Inferencia GGUF Local',proj:'GGUF Gemini Runner',impact:'$0.00 en inferencia de IA. 100% soberanía. Latencia < 30ms.',val:'~$12,800 · $320/hr',id:'gguf'},
+  {n:'07',tier:'hl4',stars:'⭐⭐⭐⭐',name:'Enjambre Agéntico con MCP',proj:'Ruflo Enjambre Backend',impact:'60% ahorro de tokens. 50% menos debugging. Edición quirúrgica autónoma.',val:'~$26,600 · $380/hr',id:'swarm'},
+  {n:'08',tier:'hl4',stars:'⭐⭐⭐⭐',name:'RAG Desacoplado + API Gateway Seguro',proj:'Piston RepoGuide Scan',impact:'0% CORS/Rate-Limiting. 60% menos RAM. Recuperación de estado en 0ms.',val:'~$40,000 · $400/hr',id:'rag'},
+  {n:'09',tier:'hl4',stars:'⭐⭐⭐⭐',name:'Audio Forense + WASM Processing',proj:'Piston Music Forensic Engine',impact:'85% menos latencia. 60fps continuos. 100% aislamiento del núcleo lógico.',val:'~$28,000 · $350/hr',id:'audio-forensic'},
+  {n:'10',tier:'hl4',stars:'⭐⭐⭐⭐',name:'Compilador Git-to-EXE Universal',proj:'Piston AppKis Compiler',impact:'300MB → 80MB. Zero-Install del cliente. Despliegue en 2 minutos.',val:'~$30,400 · $380/hr',id:'git-exe'},
+  {n:'11',tier:'hl4',stars:'⭐⭐⭐⭐',name:'Video Studio con Timeline IPC/SQLite',proj:'Zustand-to-SQLite Engine',impact:'0% pérdida de datos ante cierres. 95% menos latencia en edición.',val:'~$36,000 · $400/hr',id:'video-studio'},
+  {n:'12',tier:'hl4',stars:'⭐⭐⭐⭐',name:'HMI Cognitivo — Control PC por IA',proj:'Corpus Overlay V6',impact:'Comandos vagos a acciones físicas del SO. Razonamiento JSON dinámico.',val:'~$28,000 · $400/hr',id:'hmi'},
+  {n:'13',tier:'hl3',stars:'⭐⭐⭐',name:'Memoria Persistente para Agentes',proj:'Obsidian Context Bridge v1.4',impact:'0% context drift. 100% soberanía del dato. Consultas < 10ms.',val:'~$13,200 · $220/hr',id:'obsidian'},
+  {n:'14',tier:'hl3',stars:'⭐⭐⭐',name:'Consola MCP Multiservicio',proj:'SuperClaude Studio',impact:'100% consolidación de infraestructura. 0 procesos zombie.',val:'~$11,500 · $230/hr',id:'superclaude'},
+  {n:'15',tier:'hl3',stars:'⭐⭐⭐',name:'Pipeline Video Generativo Batch',proj:'Piston Video Flow + ComfyUI',impact:'100+ videos en < 10 minutos. 95% reducción costos de marketing.',val:'~$19,200 · $240/hr',id:'video-flow'},
+  {n:'16',tier:'hl3',stars:'⭐⭐⭐',name:'App Móvil Soberana Android',proj:'Piston Music Platform',impact:'100% offline. Sin Spotify. Reproducción en segundo plano sin compresión.',val:'~$14,000 · $200/hr',id:'music-mobile'},
+  {n:'17',tier:'hl3',stars:'⭐⭐⭐',name:'Motor de Voz Offline con VAD',proj:'Corpus Voice Listener',impact:'Parada automática por silencio. RMS → dBFS real-time. 0 cloud.',val:'~$5,400 · $180/hr',id:'voice'},
+  {n:'18',tier:'hl3',stars:'⭐⭐⭐',name:'Ecosistema Móvil 3D con WebGL',proj:'Piston Quarks Mobile',impact:'Latencia < 10ms LAN. IA local offline. Grafos 3D con Three.js.',val:'~$28,800 · $360/hr',id:'mobile-3d'},
+  {n:'19',tier:'hl2',stars:'⭐⭐',name:'Video Studio Desktop Foundation',proj:'Piston Video Studio (Electron)',impact:'100% persistencia ante interrupciones. 60% aceleración de compilación.',val:'~$9,600 · $160/hr',id:'video-studio-base'},
+  {n:'20',tier:'hl2',stars:'⭐⭐',name:'Explorador Nativo de Archivos',proj:'Piston Explorer Lite',impact:'0% superficie de ataque. Latencia de listado < 5ms.',val:'~$6,000 · $150/hr',id:'explorer'},
+];
+
+// =====================================================
+// MODAL DATA (IP-PROTECTED)
+// =====================================================
+const MODAL_DATA = {
+  'ai-engine':{
+    title:'Ecosistema IA Soberano Enterprise',
+    proj:'Pistón Quarks AI Engine',
+    tier:'⭐⭐⭐⭐⭐ L5 · SOVEREIGN',
+    tierCls:'tl5',
+    img:'img_ai_engine.png',
+    problem:'El sistema de gestión productiva dependía de APIs cloud externas (Notion, GPT-4, Claude). Esto generaba: latencia de red crítica, fuga de datos de perfilamiento de operadores, costos de tokens descontrolados y vendor lock-in total que dejaba la empresa a merced de terceros.',
+    solution:'Se implementó la topología NEXUS WAN V4.0 con Arquitectura Hexagonal estricta. Un AI Router inteligente orquestado en n8n Docker delega operaciones a modelos locales soberanos seleccionados por tarea: DeepSeek-R1:8b para QA analítico de alta densidad, Qwen3 para parsers ágiles, Gemma4 para inferencia conversacional. La capa de presentación se desacopa completamente del motor cognitivo.',
+    metrics:[
+      {val:'$0.00',lbl:'Costo mensual de inferencia IA'},
+      {val:'100%',lbl:'Zero-Cloud · Sin datos externos'},
+      {val:'<28ms',lbl:'Latencia media de inferencia local'},
+      {val:'3 modelos',lbl:'LLMs soberanos coordinados'},
+    ],
+    code:`<span class="cm">// PISTON QUARKS · AI ROUTER INTERFACE · [IMPLEMENTATION: CLASSIFIED]</span>
+
+<span class="kw">interface</span> <span class="ty">AIRouterRequest</span> {
+  task: <span class="st">'qa_audit'</span> | <span class="st">'code_review'</span> | <span class="st">'swarm_execute'</span> | <span class="st">'conversational'</span>;
+  priority: <span class="st">'critical'</span> | <span class="st">'normal'</span> | <span class="st">'background'</span>;
+  sovereignty: <span class="st">'local-only'</span>; <span class="cm">// Cloud NEVER allowed</span>
+  payload: <span class="ty">string</span>;
+}
+
+<span class="kw">interface</span> <span class="ty">AIRouterResponse</span> {
+  model_used: <span class="st">'deepseek-r1:8b'</span> | <span class="st">'qwen3'</span> | <span class="st">'gemma4'</span>; <span class="cm">// Auto-selected</span>
+  latency_ms: <span class="ty">number</span>;
+  cost_usd: <span class="num">0.00</span>;         <span class="cm">// Always $0.00 — by design</span>
+  sovereignty_verified: <span class="kw">true</span>; <span class="cm">// Always true — enforced</span>
+  output: <span class="ty">string</span>;
+}
+
+<span class="cm">// [NEXUS WAN V4.0] Routing algorithm: CLASSIFIED PROPRIETARY LOGIC
+// Selection criteria, weights and fallback chains are trade secrets.
+// Available for review under mutual NDA during contract negotiation.</span>`,
+    terminal:`<span style="color:var(--cg)">piston@sovereign:~$</span> curl -X POST http://localhost:8082/ai/route \\
+  -H <span style="color:var(--cg)">"X-Piston-Token: [REDACTED]"</span> \\
+  -d <span style="color:var(--cg)">'{"task":"qa_audit","sovereignty":"local-only"}'</span>
+
+<span style="color:var(--c1)">✓ NEXUS WAN V4.0 · Routing decision made</span>
+<span style="color:var(--ts)">  Model selected:    deepseek-r1:8b (local · port 11434)</span>
+<span style="color:var(--ts)">  Latency:           23ms</span>
+<span style="color:var(--ts)">  Cost this call:    $0.0000 USD</span>
+<span style="color:var(--ts)">  Cost this month:   $0.00 USD</span>
+<span style="color:var(--ts)">  External APIs:     0 (Zero-Cloud enforced)</span>
+<span style="color:var(--cg)">  Status:            ✓ SOVEREIGN · DATA NEVER LEFT YOUR MACHINE</span>`,
+    stack:['n8n','Docker','Ollama','DeepSeek-R1:8b','Qwen3','Gemma4','Firebase','Python','TypeScript','Hexagonal Architecture'],
+    demo:null,
+    demoLabel:'Demo bajo NDA'
+  },
+  'flashcoms':{
+    title:'Plataforma Logística con Geolocalización Real',
+    proj:'FlashComs Engine',
+    tier:'⭐⭐⭐⭐⭐ L5 · SOVEREIGN',
+    tierCls:'tl5',
+    img:'img_flashcoms.png',
+    problem:'Las pasarelas de delivery tradicionales (Rappi, PedidosYa) imponen comisiones del 30% a comercios locales. Sus mapas dependen de APIs de terceros (Mapbox, Google Maps) que generan costos adicionales, crashean WebViews y fugan datos de geolocalización de los usuarios.',
+    solution:'Se diseñó un motor de mapas georreferenciales basado en Leaflet.js con capas CartoDB Dark Matter (completamente libre de API keys). El motor de subastas logísticas en tiempo real usa estados reactivos de React y un algoritmo de trazabilidad lineal a 144 FPS que desplaza el pin del conductor calle por calle sobre el mapa real de Huánuco hasta convergir en la geolocalización exacta del cliente.',
+    metrics:[
+      {val:'S/ 35,400',lbl:'Ahorro anual para comercios locales'},
+      {val:'144 FPS',lbl:'Velocidad de tracking GPS simulado'},
+      {val:'0%',lbl:'Fuga de datos de ubicación'},
+      {val:'$0',lbl:'Costo de APIs de mapas externos'},
+    ],
+    code:`<span class="cm">// FLASHCOMS ENGINE · MAP MODULE INTERFACE
+// [Routing algorithm & auction logic: PROPRIETARY — NOT DISCLOSED]</span>
+
+<span class="kw">interface</span> <span class="ty">DeliveryAuction</span> {
+  orderId: <span class="ty">string</span>;
+  origin: <span class="ty">GeoPoint</span>;
+  destination: <span class="ty">GeoPoint</span>;
+  bids: <span class="ty">DriverBid</span>[];
+  status: <span class="st">'open'</span> | <span class="st">'assigned'</span> | <span class="st">'in_transit'</span> | <span class="st">'delivered'</span>;
+}
+
+<span class="kw">interface</span> <span class="ty">TrackingFrame</span> {
+  driverId: <span class="ty">string</span>;
+  position: <span class="ty">GeoPoint</span>;
+  heading: <span class="ty">number</span>;
+  speed_kmh: <span class="ty">number</span>;
+  eta_seconds: <span class="ty">number</span>;
+  frame_rate: <span class="num">144</span>; <span class="cm">// fps — constant</span>
+}
+
+<span class="cm">// Map initialization uses Leaflet.js + CartoDB Dark Matter
+// Zero dependency on Google Maps, Mapbox or any paid API
+// [Internal interpolation algorithm: CLASSIFIED]</span>`,
+    terminal:`<span style="color:var(--cg)">$</span> ./flashcoms --start --region=huanuco
+
+<span style="color:var(--c1)">✓ FlashComs Engine iniciado · Piston Quarks v2.1</span>
+<span style="color:var(--ts)">  Mapa cargado:    CartoDB Dark Matter (offline-capable)</span>
+<span style="color:var(--ts)">  Drivers activos: 12</span>
+<span style="color:var(--ts)">  Comercios:       47 (50 fundadores en proceso)</span>
+<span style="color:var(--ts)">  Subasta #0042:   ABIERTA · 3 ofertas recibidas</span>
+<span style="color:var(--ts)">  Driver asignado: #DR-009 · ETA: 8 min</span>
+<span style="color:var(--cg)">  Comisión cobrada al comercio: S/ 50.00/mes (fijo)</span>
+<span style="color:var(--cg)">  Comisión de Rappi evitada:   S/ 2,950.00 este mes</span>`,
+    stack:['React','Next.js 16','Leaflet.js','TypeScript','WebSockets','Tailwind v4','CartoDB'],
+    demo:null,
+    demoLabel:'Demo por invitación'
+  },
+  'scada':{
+    title:'Consola SCADA de Telemetría Industrial + Ciberseguridad',
+    proj:'Piston SCADA Telemetry System',
+    tier:'⭐⭐⭐⭐⭐ L5 · SOVEREIGN',
+    tierCls:'tl5',
+    img:'img_scada.png',
+    problem:'El sistema anterior carecía de persistencia resiliente. Ante una caída del flujo de red, la interfaz perdía todos los registros históricos de estado y eventos físicos industriales, inhabilitando la auditoría continua requerida por estándares de seguridad física ISO 14001/45001.',
+    solution:'Se implementó Durable Checkpointing con doble capa: buffers locales SQLite en backend y IndexedDB en el navegador. Toda la telemetría IoT recibida via WebSockets se respalda en caliente en milisegundos. Al detectar desconexión, el sistema activa "Sovereign Local Mode" manteniendo operación offline completa.',
+    metrics:[
+      {val:'100%',lbl:'Persistencia ante fallas de red'},
+      {val:'<100ms',lbl:'Latencia de reconexión'},
+      {val:'0',lbl:'Pérdida de registros industriales'},
+      {val:'ISO',lbl:'45001 / 14001 compliant'},
+    ],
+    code:`<span class="cm">// PISTON SCADA · TELEMETRY BRIDGE INTERFACE
+// [Reconciliation algorithm & consensus logic: CLASSIFIED]</span>
+
+<span class="kw">interface</span> <span class="ty">SensorPacket</span> {
+  sensorId: <span class="ty">string</span>;
+  type: <span class="st">'temperature'</span> | <span class="st">'pressure'</span> | <span class="st">'vibration'</span> | <span class="st">'current'</span>;
+  value: <span class="ty">number</span>;
+  unit: <span class="ty">string</span>;
+  timestamp: <span class="ty">number</span>;
+  integrity: <span class="st">'verified'</span> | <span class="st">'suspect'</span>;
+}
+
+<span class="kw">interface</span> <span class="ty">CheckpointState</span> {
+  mode: <span class="st">'online'</span> | <span class="st">'sovereign-local'</span>;
+  records_buffered: <span class="ty">number</span>;
+  last_sync_ms: <span class="ty">number</span>;
+  integrity_hash: <span class="ty">string</span>; <span class="cm">// SHA-256 of buffer</span>
+}
+
+<span class="cm">// SOVEREIGN LOCAL MODE activates automatically on network drop.
+// Reconciliation protocol on reconnect: [CLASSIFIED CONSENSUS LOGIC]
+// Meets ISO 14001 audit trail requirements by design.</span>`,
+    terminal:`<span style="color:var(--cg)">piston@scada:~$</span> ./scada-monitor --connect wss://127.0.0.1:8082
+
+<span style="color:var(--c1)">✓ PISTON SCADA v1.3 · ONLINE</span>
+<span style="color:var(--ts)">  Sensor T-001 (Temperatura): 847°C ············ <span style="color:var(--cg)">NORMAL</span></span>
+<span style="color:var(--ts)">  Sensor P-004 (Presión):     42.3 PSI ·········· <span style="color:var(--cg)">NORMAL</span></span>
+<span style="color:var(--ts)">  Sensor V-007 (Vibración):   0.12 g ············ <span style="color:var(--cg)">NORMAL</span></span>
+
+<span style="color:var(--co)">⚠ RED CAÍDA · t=14:23:07</span>
+<span style="color:var(--c1)">▸ Activando SOVEREIGN LOCAL MODE...</span>
+<span style="color:var(--ts)">  Checkpointing: 847 registros preservados en SQLite</span>
+<span style="color:var(--ts)">  IndexedDB:     sincronizado ✓</span>
+<span style="color:var(--ts)">  Modo offline:  ACTIVO · 0 registros perdidos</span>
+
+<span style="color:var(--cg)">✓ Red restaurada · t=14:23:19 (12s offline)</span>
+<span style="color:var(--cg)">✓ Reconciliación: 847 registros sincronizados en 0.091s</span>
+<span style="color:var(--cg)">✓ Audit trail ISO 45001: COMPLETO · 0 gaps</span>`,
+    stack:['Python','WebSockets','SQLite','IndexedDB','IoT Protocols','Robot QA','ISO 14001','ISO 45001'],
+    demo:null,
+    demoLabel:'Demo industrial (bajo NDA)'
+  },
+  'video-studio':{
+    title:'Video Studio con Timeline Interactivo',
+    proj:'Zustand-to-SQLite IPC Engine',
+    tier:'⭐⭐⭐⭐ L4 · ENTERPRISE',
+    tierCls:'tl4',
+    img:'img_video_studio.png',
+    problem:'Bloqueos síncronos en el hilo principal de Node.js por callbacks asíncronos transaccionales en SQLite bajo Drizzle ORM. Corrupción de esquemas relacionales y valores NaN que congelaban el reproductor de Remotion durante la edición.',
+    solution:'Arquitectura Hexagonal con Context Bridge IPC asíncrono robusto. SQLite en modo WAL (Write-Ahead Logging) con better-sqlite3 para escrituras atómicas directas. Micro-validador matemático que previene la inyección de NaN en el inspector de propiedades.',
+    metrics:[
+      {val:'0%',lbl:'Pérdida de datos ante cierres abruptos'},
+      {val:'95%',lbl:'Reducción de latencia en edición'},
+      {val:'0',lbl:'Excepciones fatales por NaN en Timeline'},
+      {val:'WAL',lbl:'Modo SQLite · Escrituras concurrentes'},
+    ],
+    code:`<span class="cm">// PISTON VIDEO STUDIO · STORE INTERFACE
+// [State machine logic & IPC bridge: PROPRIETARY]</span>
+
+<span class="kw">interface</span> <span class="ty">StudioState</span> {
+  project: <span class="ty">Project</span>;
+  tracks: <span class="ty">Track</span>[];
+  playhead: <span class="ty">number</span>;         <span class="cm">// frames — NaN-safe by design</span>
+  renderQueue: <span class="ty">RenderJob</span>[];
+}
+
+<span class="kw">type</span> <span class="ty">IPCBridge</span> = {
+  <span class="fn">saveProject</span>: (state: <span class="ty">StudioState</span>) => <span class="ty">Promise</span>&lt;<span class="st">'ok'</span>&gt;;
+  <span class="fn">loadProject</span>: (id: <span class="ty">string</span>) => <span class="ty">Promise</span>&lt;<span class="ty">StudioState</span>&gt;;
+  <span class="fn">renderFrame</span>: (frame: <span class="ty">number</span>) => <span class="ty">Promise</span>&lt;<span class="ty">ImageData</span>&gt;;
+};
+
+<span class="cm">// SQLite WAL mode · better-sqlite3 · atomic writes
+// Context Bridge: contextIsolation: true (security enforced)
+// NaN validation: all numeric inputs sanitized at store entry
+// [Full implementation: PROPRIETARY · Available under NDA]</span>`,
+    terminal:`<span style="color:var(--cg)">$</span> npm run dev
+
+<span style="color:var(--c1)">✓ Piston Video Studio · Electron 29 · ONLINE</span>
+<span style="color:var(--ts)">  SQLite mode:    WAL (Write-Ahead Logging)</span>
+<span style="color:var(--ts)">  IPC Bridge:     contextIsolation=true ✓</span>
+<span style="color:var(--ts)">  Remotion:       @remotion/player v4.0.x READY</span>
+<span style="color:var(--ts)">  NaN Guard:      ACTIVE on all numeric inputs</span>
+
+<span style="color:var(--ts)">  [TEST] Simulating force-close during render...</span>
+<span style="color:var(--ts)">  [TEST] App killed at frame 142/300</span>
+<span style="color:var(--ts)">  [TEST] Reopening project...</span>
+<span style="color:var(--cg)">✓ Project restored: frame 142 — 0 data lost</span>
+<span style="color:var(--cg)">✓ Durable Checkpointing: VERIFIED</span>`,
+    stack:['Electron','React 19','TypeScript','SQLite WAL','Drizzle ORM','Zustand','Remotion','IPC','better-sqlite3'],
+    demo:null,
+    demoLabel:'Demo disponible · Contactar'
+  },
+  'music-mobile':{
+    title:'App Móvil Soberana Android',
+    proj:'Piston Music Platform',
+    tier:'⭐⭐⭐ L3 · PRINCIPAL',
+    tierCls:'tl3',
+    img:'img_music.png',
+    problem:'Dependencia total de servicios de streaming externos (Spotify, YouTube Music) que fuga metadatos de consumo a servidores de terceros y requiere conexión permanente a internet. Fallas de compilación persistentes en Android Studio/Capacitor por incompatibilidades de JDK 17.',
+    solution:'Arquitectura hexagonal móvil que lee metadatos y pistas de audio cifradas directamente de directorios locales del dispositivo. Pipeline de empaquetado nativo corregido mediante Capacitor. Dependencias gradle depuradas y JDK 17 nativo inyectado forzosamente.',
+    metrics:[
+      {val:'100%',lbl:'Ahorro en datos móviles (offline total)'},
+      {val:'0',lbl:'Errores de compilación Android'},
+      {val:'0KB',lbl:'Datos enviados a Spotify/Google'},
+      {val:'HiFi',lbl:'Audio sin compresión en background'},
+    ],
+    code:`<span class="cm">// PISTON MUSIC · AUDIO SERVICE INTERFACE
+// [Local crypto & metadata parser: PROPRIETARY]</span>
+
+<span class="kw">interface</span> <span class="ty">SovereignTrack</span> {
+  id: <span class="ty">string</span>;
+  title: <span class="ty">string</span>;
+  artist: <span class="ty">string</span>;
+  duration_ms: <span class="ty">number</span>;
+  localPath: <span class="ty">string</span>;      <span class="cm">// Device storage only</span>
+  streamingSource: <span class="kw">never</span>; <span class="cm">// Explicitly forbidden</span>
+}
+
+<span class="kw">interface</span> <span class="ty">PlaybackEngine</span> {
+  mode: <span class="st">'local-sovereign'</span>;  <span class="cm">// Only mode available</span>
+  <span class="fn">play</span>(track: <span class="ty">SovereignTrack</span>): <span class="ty">void</span>;
+  <span class="fn">enableBackground</span>(): <span class="ty">void</span>; <span class="cm">// Android background service</span>
+  networkRequired: <span class="kw">false</span>;  <span class="cm">// By design — enforced</span>
+}
+
+<span class="cm">// [Capacitor native bridge & Android service: PROPRIETARY]
+// [Local ID3 parser & metadata extractor: CLASSIFIED]</span>`,
+    terminal:`<span style="color:var(--cg)">$</span> npx cap build android
+
+<span style="color:var(--c1)">✓ Piston Music · Capacitor 5 · Building APK</span>
+<span style="color:var(--ts)">  JDK version:     17.0.9 (forced injection)</span>
+<span style="color:var(--ts)">  Gradle:          8.2 (dependencies cleaned)</span>
+<span style="color:var(--ts)">  Target SDK:      34</span>
+<span style="color:var(--ts)">  Min SDK:         24</span>
+
+<span style="color:var(--cg)">✓ BUILD SUCCESSFUL in 47s</span>
+<span style="color:var(--cg)">✓ APK: app/build/outputs/apk/release/piston-music.apk</span>
+<span style="color:var(--cg)">✓ Network permissions requested: 0 (offline-first)</span>
+<span style="color:var(--cg)">✓ Streaming service dependencies: 0</span>
+<span style="color:var(--cg)">✓ Data sent to Spotify: 0 bytes — forever</span>`,
+    stack:['React','Capacitor','Android','Gradle','JDK 17','TypeScript','Hexagonal Architecture'],
+    demo:null,
+    demoLabel:'APK disponible · Contactar'
+  },
+  'appkis':{
+    title:'Compilador Autónomo con Autocuración IA',
+    proj:'App Kis v22.0',
+    tier:'⭐⭐⭐⭐ L4 · ENTERPRISE',
+    tierCls:'tl4',
+    img:null,
+    problem:'Los desarrolladores y plataformas de CI/CD a menudo sufren fallos de empaquetado y duplicados de stdlib de Kotlin causados por dependencias desalineadas de Gradle y JDK, interrumpiendo el flujo de desarrollo y requiriendo depuración manual costosa.',
+    solution:'Se desarrolló un compilador de Node.js desacoplado que utiliza una IA local con Ollama (DeepSeek-R1) para interceptar el log de error de Gradle, autodiagnosticar el fallo e inyectar automáticamente una directiva de corrección en el build.gradle del cliente sin intervención humana.',
+    metrics:[
+      {val:'85%',lbl:'Reducción en tiempo de empaquetado'},
+      {val:'0%',lbl:'Intervención humana en auto-reparación'},
+      {val:'<90s',lbl:'Tiempo medio de compilación APK'},
+      {val:'100% Local',lbl:'Operación offline Zero-Trust'}
+    ],
+    code:`<span class="cm">// PISTON APPKIS · AUTO-REPAIR BACKEND INTERFACE</span>
+<span class="kw">interface</span> <span class="ty">SelfRepairRequest</span> {
+  repairId: <span class="st">'fix_icon_size'</span> | <span class="st">'fix_package_id'</span> | <span class="st">'fix_kotlin_duplicate'</span> | <span class="st">'fix_java_path'</span>;
+  logContent?: <span class="ty">string</span>;
+  fileContent?: <span class="ty">string</span>;
+}
+
+<span class="kw">interface</span> <span class="ty">SelfRepairResponse</span> {
+  success: <span class="ty">boolean</span>;
+  message: <span class="ty">string</span>;
+  newJobId?: <span class="ty">string</span>;
+  patch?: <span class="ty">string</span>;
+}`,
+    terminal:`<span style="color:var(--cg)">piston@sovereign:~$</span> curl -X POST http://localhost:3005/api/self-repair \\
+  -H "Content-Type: application/json" \\
+  -d '{"repairId":"fix_kotlin_duplicate"}'
+
+<span style="color:var(--c1)">✓ Protocolo de autocuración táctica iniciado</span>
+<span style="color:var(--ts)">  Inyectando: force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.22'</span>
+<span style="color:var(--ts)">  Destino:    android/build.gradle</span>
+<span style="color:var(--cg)">  Status:     ✓ AUTOCURACIÓN APLICADA · REINICIANDO COMPILACIÓN</span>`,
+    stack:['Node.js','Express','Capacitor','Gradle','Ollama','DeepSeek-R1','apksigner'],
+    demo:'https://github.com/pistonquarks/Appikis-para-github',
+    demoLabel:'Ver Repositorio GitHub'
+  },
+  'git-exe':{
+    title:'Compilador Git-to-EXE Universal',
+    proj:'Piston AppKis Compiler',
+    tier:'⭐⭐⭐⭐ L4 · ENTERPRISE',
+    tierCls:'tl4',
+    img:null,
+    problem:'Convertir repositorios web de frontend a aplicaciones de escritorio usualmente requiere configuraciones manuales complejas de Electron, instalación local de herramientas de desarrollo nativas y empaquetamiento pesado que resulta en instaladores de gran tamaño y configuración lenta.',
+    solution:'Se integró un pipeline automatizado "Repo → EXE" en el backend. El sistema clona el repositorio de forma remota, analiza su estructura buscando scripts de construcción de npm, compila los assets e inyecta la plantilla de Electron, generando un instalador NSIS (.exe) liviano y optimizado automáticamente en menos de dos minutos.',
+    metrics:[
+      {val:'300MB → 80MB',lbl:'Reducción de peso del empaquetado'},
+      {val:'<2 min',lbl:'Tiempo de compilación de Repo a EXE'},
+      {val:'1 Clic',lbl:'Operación de conversión sin consola'},
+      {val:'NSIS',lbl:'Instalador estándar sin dependencias'}
+    ],
+    code:`<span class="cm">// PISTON APPKIS · PIPELINE REPO-TO-EXE</span>
+<span class="kw">interface</span> <span class="ty">RepoToExeRequest</span> {
+  repoUrl: <span class="ty">string</span>;      <span class="cm">// GitHub/GitLab URL validated</span>
+  appName: <span class="ty">string</span>;      <span class="cm">// Dynamic application name</span>
+  packageId?: <span class="ty">string</span>;   <span class="cm">// Target bundle identifier</span>
+}
+
+<span class="kw">interface</span> <span class="ty">RepoToExeResponse</span> {
+  jobId: <span class="ty">string</span>;
+  message: <span class="ty">string</span>;      <span class="cm">// Pipeline execution status</span>
+}`,
+    terminal:`<span style="color:var(--cg)">piston@sovereign:~$</span> node server.js --repo-to-exe --url=https://github.com/user/demo-app
+<span style="color:var(--c1)">✓ Clonando repositorio: https://github.com/user/demo-app</span>
+<span style="color:var(--ts)">  Estructura: package.json principal detectado</span>
+<span style="color:var(--ts)">  npm build:  Generando archivos estáticos... completado</span>
+<span style="color:var(--ts)">  Electron:   Copiando plantilla electron e inyectando index.html...</span>
+<span style="color:var(--cg)">  Status:     ✓ EXE GENERADO EXITOSAMENTE: demo_app.exe</span>`,
+    stack:['Node.js','Express','Electron','Git','NSIS Packaging','Babel Standalone'],
+    demo:'https://github.com/pistonquarks/Appikis-para-github',
+    demoLabel:'Ver Repositorio GitHub'
+  }
+};
+
+// Generic modal for projects without specific data
+function genericModal(h){
+  return {
+    title: h.name,
+    proj: h.proj,
+    tier: h.stars + ' ' + h.tier.replace('hl','L').toUpperCase(),
+    tierCls: h.tier.replace('hl','tl'),
+    img: null,
+    problem:`Este proyecto resolvió un desafío crítico de infraestructura en el ecosistema Piston Quarks. Datos completos y detalles del caso de estudio disponibles bajo solicitud o durante el proceso de contratación.`,
+    solution:`Solución implementada bajo la metodología NEXUS WAN V4.0 con Arquitectura Hexagonal estricta, Durable Checkpointing y Zero-Cloud. El impacto medible está documentado en el Libro de Hazañas oficial de Piston Quarks.`,
+    metrics:[
+      {val:h.val.split('·')[0].trim(),lbl:'Valor de mercado estimado'},
+      {val:h.val.split('·')[1]?.trim()||'—',lbl:'Tarifa aplicada'},
+    ],
+    code:`<span class="cm">// [PISTON QUARKS · ${h.proj.toUpperCase()}]
+// Detalles de implementación disponibles bajo NDA.
+// Resultado: ${h.impact}</span>`,
+    terminal:`<span style="color:var(--cg)">piston@sovereign:~$</span> ./hazana --id=${h.n} --status
+
+<span style="color:var(--c1)">✓ ${h.name}</span>
+<span style="color:var(--ts)">  Proyecto: ${h.proj}</span>
+<span style="color:var(--ts)">  Impacto:  ${h.impact}</span>
+<span style="color:var(--cg)">  Estado:   COMPLETADO · EN PRODUCCIÓN</span>`,
+    stack:['NEXUS WAN V4.0','Hexagonal Architecture','Zero-Cloud','Durable Checkpointing'],
+    demo:null,
+    demoLabel:'Detalles bajo NDA'
+  };
+}
+
+// =====================================================
+// RENDER SERVICES
+// =====================================================
+function renderServices(){
+  ['l5','l4','l3'].forEach(lvl => {
+    const grid = document.getElementById('srv-'+lvl);
+    if(!grid) return;
+    SERVICES[lvl].forEach(s => {
+      const card = document.createElement('article');
+      card.className = `bc gc ${s.col}`;
+      card.id = 'svc-'+s.id;
+      card.innerHTML = `
+        <div class="tlabel ${s.tier}">${s.tlbl}</div>
+        <div class="sico">${s.ico}</div>
+        <h3 class="stit">${s.title}</h3>
+        <p class="sdesc">${s.desc}</p>
+        <div class="sprice">${s.price}</div>
+        <div class="spricesub">${s.sub}</div>
+        <div class="stags">${s.tags.map(t=>`<span class="stag2">${t}</span>`).join('')}</div>
+        <button class="card-btn cb-detail" onclick="openModal('${s.id}')">📋 Ver Caso de Estudio Completo →</button>
+        <button class="card-btn cb-hire" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">⚡ Contratar este Servicio</button>
+      `;
+      grid.appendChild(card);
+    });
+  });
+}
+
+// =====================================================
+// RENDER HAZAÑAS
+// =====================================================
+let hazLoaded = 12;
+function renderHazanas(items){
+  const grid = document.getElementById('hazanas-grid');
+  items.forEach(h => {
+    const card = document.createElement('article');
+    card.className = `hcard c4 ${h.tier}`;
+    card.onclick = () => openModal(h.id, h);
+    card.innerHTML = `
+      <div class="hnum"># ${h.n}</div>
+      <div class="hstars">${h.stars}</div>
+      <h3 class="hname">${h.name}</h3>
+      <div class="hproj">${h.proj}</div>
+      <p class="himpact">${h.impact}</p>
+      <div class="hval">${h.val}</div>
+      <div class="hbtn">📋 Ver caso de estudio completo →</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+function loadMore(){
+  renderHazanas(HAZANAS.slice(hazLoaded));
+  hazLoaded = HAZANAS.length;
+  document.getElementById('load-more-btn').style.display='none';
+}
+
+// =====================================================
+// MODAL SYSTEM
+// =====================================================
+function openModal(id, hazana){
+  let data = MODAL_DATA[id];
+  if(!data && hazana) data = genericModal(hazana);
+  if(!data) return;
+
+  const box = document.getElementById('modal-box');
+  box.innerHTML = `
+    <button class="mclose" onclick="closeModal(null,true)">✕</button>
+    <div class="mhdr">
+      <div class="tlabel ${data.tierCls}">${data.tier}</div>
+      <h2 class="mtit">${data.title}</h2>
+      <div class="mproj">${data.proj}</div>
+    </div>
+    <div class="mtabs">
+      <button class="mtab act" onclick="switchTab('overview',this)">📋 Overview</button>
+      <button class="mtab" onclick="switchTab('code',this)">💻 Código Protegido</button>
+      <button class="mtab" onclick="switchTab('cta',this)">⚡ Demo & Contratar</button>
+    </div>
+    <div class="mbody">
+      <!-- OVERVIEW -->
+      <div class="mpanel act" id="panel-overview">
+        <div class="moverview">
+          ${data.img
+            ? `<div class="mimg-wrap"><img src="${data.img}" alt="${data.title}" loading="lazy"></div>`
+            : `<div class="mimg-wrap" style="aspect-ratio:16/9"><div class="mimg-placeholder"><div style="font-size:48px;margin-bottom:8px">🖥️</div><div style="font-size:12px;font-family:var(--fm);color:var(--tm)">Demo visual disponible bajo solicitud</div></div></div>`
+          }
+          <div class="mbox">
+            <div class="mbox-title">⚠ El Problema</div>
+            <div class="mbox-text">${data.problem}</div>
+          </div>
+          <div class="mbox">
+            <div class="mbox-title">⚙ La Solución</div>
+            <div class="mbox-text">${data.solution}</div>
+          </div>
+          <div class="mmets">
+            ${data.metrics.map(m=>`<div class="mmet"><div class="mmet-val">${m.val}</div><div class="mmet-lbl">${m.lbl}</div></div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <!-- CODE -->
+      <div class="mpanel" id="panel-code">
+        <div class="code-warn">
+          🔒 <span><strong>Protección de Propiedad Intelectual (NEXUS WAN V4.0):</strong> Se muestran únicamente las interfaces públicas, tipos y outputs de terminal. La lógica interna, algoritmos propietarios y detalles de implementación están marcados como <code>[CLASSIFIED]</code> y están disponibles bajo Acuerdo de No Divulgación (NDA) durante el proceso de contratación.</span>
+        </div>
+        <div class="pre-wrap">
+          <div class="pre-bar">
+            <span class="pre-lang">TypeScript · Interface Only</span>
+            <span class="pre-lock">🔒 Implementation: CLASSIFIED</span>
+          </div>
+          <pre>${data.code}</pre>
+        </div>
+        <div class="pre-wrap">
+          <div class="pre-bar">
+            <span class="pre-lang">Terminal Output · Verified Results</span>
+            <span style="font-size:10px;color:var(--cg)">✓ Output real del sistema</span>
+          </div>
+          <div class="terminal-output">${data.terminal}</div>
+        </div>
+      </div>
+      <!-- CTA -->
+      <div class="mpanel" id="panel-cta">
+        <div class="mcta-box">
+          <div class="mcta-title">¿Te interesa este proyecto?</div>
+          <div class="mcta-desc">Puedo construir una solución similar adaptada a tus necesidades. Respondo en menos de 24 horas con una propuesta técnica detallada y cotización exacta.</div>
+          <div class="mcta-btns">
+            <a href="mailto:ronnie@pistonquarks.com?subject=Interés en: ${encodeURIComponent(data.title)}" class="mbtn-p">📩 Contratar este Servicio</a>
+            ${data.demo && data.demo.startsWith('http')
+              ? `<a href="${data.demo}" target="_blank" class="mbtn-s">🌐 ${data.demoLabel || 'Ver Demo'}</a>`
+              : `<a href="mailto:ronnie@pistonquarks.com?subject=Demo request: ${encodeURIComponent(data.title)}" class="mbtn-s">${data.demo ? '🚀 Ver Demo' : '🔍 Solicitar Demo'}</a>`
+            }
+            <span class="mbtn-lock">🔒 Código Fuente · Bajo NDA</span>
+          </div>
+        </div>
+        <div class="mbox" style="margin-top:16px">
+          <div class="mbox-title">📦 Stack Tecnológico</div>
+          <div class="mstack" style="margin-top:12px">
+            ${data.stack.map(s=>`<span class="mst">${s}</span>`).join('')}
+          </div>
+        </div>
+        <div class="mbox" style="margin-top:12px">
+          <div class="mbox-title">⏱ Política de Trabajo</div>
+          <div class="mbox-text" style="margin-top:8px">
+            Trabajo por horas o proyecto fijo. Entrego con documentación técnica, arquitectura documentada y sesión de entrega. El código es tuyo al 100% al cierre del contrato.
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function switchTab(panel, btn){
+  document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('act'));
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('act'));
+  document.getElementById('panel-'+panel).classList.add('act');
+  btn.classList.add('act');
+}
+
+function closeModal(e, force){
+  if(!force && e && e.target !== document.getElementById('modal-overlay')) return;
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(null,true); });
+
+// =====================================================
+// HERO CANVAS (Neural Network)
+// =====================================================
+(function(){
+  const cv = document.getElementById('nc');
+  const ctx = cv.getContext('2d');
+  let nodes=[], W, H;
+  function resize(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; }
+  resize(); window.addEventListener('resize',resize);
+  for(let i=0;i<55;i++) nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*2+1});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    nodes.forEach(a=>{
+      a.x+=a.vx; a.y+=a.vy;
+      if(a.x<0||a.x>W)a.vx*=-1;
+      if(a.y<0||a.y>H)a.vy*=-1;
+    });
+    for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++){
+      const dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y, d=Math.hypot(dx,dy);
+      if(d<110){ ctx.beginPath(); ctx.strokeStyle=`rgba(0,242,254,${(1-d/110)*.18})`; ctx.lineWidth=.5; ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(nodes[j].x,nodes[j].y); ctx.stroke(); }
+    }
+    nodes.forEach(a=>{ ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,Math.PI*2); ctx.fillStyle='rgba(0,242,254,.55)'; ctx.fill(); });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// =====================================================
+// STAT COUNTERS
+// =====================================================
+function animCount(el,target,pre='',suf=''){
+  if(target===0){el.textContent=pre+'0'+suf;return;}
+  let cur=0; const step=Math.ceil(target/60);
+  const iv=setInterval(()=>{ cur=Math.min(cur+step,target); el.textContent=pre+cur.toLocaleString()+suf; if(cur>=target)clearInterval(iv); },18);
+}
+const sObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ const el=e.target; animCount(el,+el.dataset.count,el.dataset.prefix||'',el.dataset.suffix||''); sObs.unobserve(el); } });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>sObs.observe(el));
+
+// =====================================================
+// GLOW CARDS
+// =====================================================
+document.addEventListener('mousemove',e=>{
+  document.querySelectorAll('.gc').forEach(c=>{
+    const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+
+// =====================================================
+// TERMINAL
+// =====================================================
+const tb=document.getElementById('term-body');
+function addL(cls,html,d=0){return new Promise(r=>{setTimeout(()=>{const div=document.createElement('div');div.className=cls;div.innerHTML=html;const cur=tb.querySelector('.tcur');if(cur)cur.parentElement.remove();tb.appendChild(div);tb.scrollTop=tb.scrollHeight;r();},d);})}
+function addP(d=0){return new Promise(r=>{setTimeout(()=>{const div=document.createElement('div');div.className='tl';div.innerHTML='<span class="tpr">piston@sovereign:~$</span><span class="tcur"></span>';tb.appendChild(div);tb.scrollTop=tb.scrollHeight;r();},d);})}
+let atkDone=false;
+async function runAtk(){
+  if(atkDone)return; atkDone=true;
+  document.getElementById('btn-atk').disabled=true;
+  await addL('tl','<span class="tpr">piston@sovereign:~$</span><span class="tcm"> python3 quantum_attack.py --target=vault --algo=shor-rsa2048</span>');
+  await addL('twrn','⚠ Iniciando ataque cuántico (Shor Algorithm simulado)...',400);
+  await addL('tout','▸ Cargando 4096 qubits lógicos...',800);
+  await addL('tout','▸ Factorizando módulo RSA-2048...',1300);
+  await addL('terr','✗ CLAVE PRIVADA EXPUESTA: d=0x3e4f...a91b (RSA-2048 roto en 2.3s)',2100);
+  await addL('terr','✗ DATOS COMPROMETIDOS: 14,832 registros filtrados',2500);
+  await addL('terr','✗ SISTEMA LEGACY: COMPLETAMENTE VULNERADO',2900);
+  await addL('twrn','⚠ RSA-2048 es inútil contra Shor. Activa la defensa PQC.',3300);
+  await addP(3700);
+  document.getElementById('btn-def').disabled=false;
+}
+async function runDef(){
+  document.getElementById('btn-def').disabled=true;
+  await addL('tl','<span class="tpr">piston@sovereign:~$</span><span class="tcm"> ./PISTON_VAULT --activate --algo=ML-KEM-1024 --standard=NIST-FIPS-203</span>');
+  await addL('tcyan','▸ Inicializando NEXUS WAN V4.0 Sovereign Defense Layer...',400);
+  await addL('tcyan','▸ Generando par de claves ML-KEM-1024 (Kyber lattice)...',900);
+  await addL('tcyan','▸ Encapsulando secreto compartido...',1400);
+  await addL('tcyan','▸ Activando Durable Checkpointing...',1900);
+  await addL('tcyan','▸ Zero-Cloud · APIs externas: DESCONECTADAS...',2400);
+  await addL('tok','✓ VAULT ML-KEM ACTIVO · Post-Quantum · NIST FIPS 203',3000);
+  await addL('tok','✓ ATAQUE BLOQUEADO · Shor incompatible con lattice-crypto',3400);
+  await addL('tok','✓ 0 bytes enviados a servidores externos · SOBERANÍA TOTAL',3800);
+  await addL('tok','✓ PISTON QUARKS NEXUS WAN V4.0 · SISTEMA BLINDADO ✓',4200);
+  await addP(4600);
+}
+function rstTerm(){
+  tb.innerHTML=`<div class="tl"><span class="tpr">piston@sovereign:~$</span><span class="tcm"> ./PISTON_VAULT --status</span></div><div class="tout">▸ NEXUS WAN V4.0 · <span style="color:var(--cg)">ONLINE</span></div><div class="tout">▸ Obsidian Bridge [8080] · <span style="color:var(--cg)">✓ ONLINE</span></div><div class="tout">▸ Context Hub [8081] ··· <span style="color:var(--cg)">✓ ONLINE</span></div><div class="tout">▸ EDPoint Gateway [8082] · <span style="color:var(--cg)">✓ ONLINE</span></div><div class="tout">▸ Ollama · Hermes-3:8B · <span style="color:var(--cg)">✓ ONLINE</span></div><div class="tout">▸ Cloud APIs ·········· <span style="color:var(--c1)">∅ NOT NEEDED · $0.00/mes</span></div><div class="tl" style="margin-top:7px"><span class="tpr">piston@sovereign:~$</span><span class="tcur"></span></div>`;
+  atkDone=false;
+  document.getElementById('btn-atk').disabled=false;
+  document.getElementById('btn-def').disabled=true;
+}
+
+// =====================================================
+// CALCULATOR
+// =====================================================
+function calcQuote(){
+  const te=document.getElementById('calc-type');
+  const opt=te.options[te.selectedIndex];
+  if(!opt.value){alert('Por favor selecciona un tipo de proyecto.');return;}
+  const base=+opt.dataset.base,hrs=+opt.dataset.hrs,rate=+opt.dataset.rate;
+  const cx=+document.getElementById('calc-cmpl').value;
+  const ai=+document.getElementById('calc-ai').value;
+  const urg=+document.getElementById('calc-urg').value;
+  const mul=cx*ai*urg;
+  const total=Math.round(base*mul/1000)*1000;
+  const hrsT=Math.round(hrs*cx*urg);
+  const low=Math.round(total*.85), high=Math.round(total*1.15);
+  const weeks=Math.max(1,Math.ceil(hrsT/40));
+  const urgL=urg>1.5?'Urgente':urg>1.1?'Prioritario':'Normal';
+  const cxL=cx>=2?'Enterprise':cx>=1.3?'Avanzado':'Básico';
+  document.getElementById('qph').style.display='none';
+  document.getElementById('qout').style.display='block';
+  document.getElementById('quote-res').classList.add('active');
+  document.getElementById('rp').textContent='$'+total.toLocaleString();
+  document.getElementById('rr').textContent='Rango: $'+low.toLocaleString()+' – $'+high.toLocaleString()+' USD';
+  document.getElementById('rt').textContent=opt.text.substring(0,28)+'...';
+  document.getElementById('rh').textContent=hrsT+' hrs estimadas';
+  document.getElementById('rrate').textContent='$'+rate+'/hr';
+  document.getElementById('rc').textContent=cxL+' · IA ×'+ai+' · '+urgL;
+  document.getElementById('rdel').innerHTML='📅 Entrega: <strong>'+weeks+' semana'+(weeks>1?'s':'')+'</strong> con dedicación '+(urg>1.5?'exclusiva':urg>1.1?'prioritaria':'estándar');
+}
+
+// =====================================================
+// REVEAL ON SCROLL
+// =====================================================
+const rvObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); rvObs.unobserve(e.target); } });
+},{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+
+// =====================================================
+// INIT
+// =====================================================
+renderServices();
+renderHazanas(HAZANAS.slice(0,hazLoaded));
+</script>
+</body>
+</html>

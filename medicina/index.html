@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pistón Quarks — Medicina & Anatomía Digital</title>
+  <meta name="description" content="Plataforma de anatomía digital con visualización 3D de esqueleto humano. Selecciona cada hueso, explora detalles anatómicos y estudia con precisión quirúrgica.">
+  <meta property="og:title" content="Pistón Quarks — Medicina Digital">
+  <meta property="og:description" content="Esqueleto 3D interactivo de alta resolución. Anatomía digital para educación médica y simulación quirúrgica.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep:       #08080b;
+      --bg-card:       #0f0f14;
+      --bg-card-2:     #141419;
+      --border-fine:   #1c1c24;
+      --border-hover:  #2a2a38;
+      --text-primary:  #f0f0f4;
+      --text-secondary:#8a8a9e;
+      --text-muted:    #55556a;
+      --accent-red:    #dc2626;
+      --accent-red-dim: rgba(220,38,38,0.12);
+      --accent-red-glow: rgba(220,38,38,0.35);
+      --accent-crimson:#dc2626;
+      --accent-cyan:   #00e5ff;
+      --accent-cyan-dim: rgba(0,229,255,0.12);
+      --font-sans: 'Outfit', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 14px;
+      --radius-lg: 20px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: rgba(8,8,11,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-fine);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo {
+      width: 48px; height: 48px; border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 0 20px rgba(0,229,255,0.4);
+    }
+    .nav-name { font-weight: 700; font-size: 1rem; letter-spacing: 0.5px; }
+    .nav-name span { color: var(--accent-cyan); }
+    .nav-badge {
+      font-family: var(--font-mono); font-size: 0.6rem;
+      background: var(--accent-red-dim); color: var(--accent-red);
+      border: 1px solid rgba(220,38,38,0.25); padding: 3px 8px;
+      border-radius: 20px; letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta {
+      background: var(--accent-red); color: #fff;
+      border: none; padding: 9px 22px; border-radius: 8px;
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.8rem;
+      cursor: pointer; letter-spacing: 0.5px;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .nav-cta:hover { background: #ef4444; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(220,38,38,0.3); }
+
+    #hero {
+      min-height: 100vh;
+      padding: 100px 5% 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::after {
+      content: "";
+      position: absolute; top: -200px; left: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(220,38,38,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-red);
+      letter-spacing: 3px; text-transform: uppercase;
+      background: var(--accent-red-dim); border: 1px solid rgba(220,38,38,0.2);
+      display: inline-block; padding: 6px 14px; border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .hero-h1 {
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero-h1 .line-accent { color: var(--accent-red); }
+    .hero-body {
+      font-size: 1.1rem; color: var(--text-secondary);
+      line-height: 1.7; max-width: 520px; margin-bottom: 40px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent-red); color: #fff;
+      border: none; padding: 14px 32px; border-radius: var(--radius);
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; letter-spacing: 0.5px;
+      transition: all 0.25s;
+    }
+    .btn-primary:hover { background: #ef4444; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(220,38,38,0.35); }
+    .btn-secondary {
+      background: transparent; color: var(--text-primary);
+      border: 1px solid var(--border-hover); padding: 14px 32px;
+      border-radius: var(--radius); font-family: var(--font-sans);
+      font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-secondary:hover { border-color: var(--accent-red); color: var(--accent-red); }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+      margin-top: 48px; padding-top: 40px;
+      border-top: 1px solid var(--border-fine);
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: var(--font-mono); font-size: 2rem; font-weight: 700;
+      color: var(--accent-red); line-height: 1;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.5px; }
+
+    .hero-visual {
+      position: relative; border-radius: var(--radius-lg);
+      overflow: hidden; border: 1px solid var(--border-fine);
+      background: var(--bg-card);
+      box-shadow: 0 0 60px rgba(220,38,38,0.06), 0 30px 80px rgba(0,0,0,0.5);
+      min-height: 450px;
+    }
+    #skeleton-container {
+      width: 100%; height: 100%; min-height: 450px;
+    }
+    .skeleton-fallback {
+      display: flex; align-items: center; justify-content: center;
+      height: 450px; text-align: center; padding: 40px;
+      flex-direction: column;
+    }
+    .skeleton-fallback-icon { font-size: 5rem; margin-bottom: 16px; }
+    .skeleton-fallback h3 { font-size: 1.3rem; color: var(--accent-red); font-weight: 700; margin-bottom: 8px; }
+    .skeleton-fallback p { font-size: 0.9rem; color: var(--text-secondary); max-width: 360px; }
+
+    .section-tag {
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent-red);
+      letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-tag::before { content: ""; width: 24px; height: 1px; background: var(--accent-red); }
+    .section-h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800;
+      letter-spacing: -0.02em; margin-bottom: 8px;
+    }
+    .section-sub { font-size: 1rem; color: var(--text-secondary); margin-bottom: 48px; }
+
+    /* Atlas section (placeholder) */
+    #atlas {
+      padding: 100px 5%;
+      background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-card) 50%, var(--bg-deep) 100%);
+    }
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .atlas-info h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 16px; }
+    .atlas-info p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px; }
+    .atlas-features { display: flex; flex-direction: column; gap: 14px; }
+    .atlas-feature {
+      background: var(--bg-card-2); border: 1px solid var(--border-fine);
+      border-radius: 10px; padding: 16px 18px;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .atlas-feature-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .atlas-feature h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 3px; }
+    .atlas-feature p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4; margin: 0; }
+    .atlas-visual {
+      background: var(--bg-card); border: 1px solid var(--border-fine);
+      border-radius: var(--radius-lg); padding: 60px 40px;
+      text-align: center;
+    }
+    .atlas-visual-icon { font-size: 6rem; margin-bottom: 16px; }
+    .atlas-visual h3 { font-size: 1.3rem; color: var(--accent-red); font-weight: 700; margin-bottom: 8px; }
+    .atlas-visual p { font-size: 0.9rem; color: var(--text-secondary); max-width: 360px; margin: 0 auto; line-height: 1.5; }
+
+    /* Skeleton viewer placeholder */
+    #viewer {
+      padding: 100px 5%;
+    }
+    .viewer-placeholder {
+      background: var(--bg-card); border: 1px solid var(--border-fine);
+      border-radius: var(--radius-lg); padding: 80px 40px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .viewer-placeholder::before {
+      content: "";
+      position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(220,38,38,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .viewer-icon { font-size: 5rem; margin-bottom: 20px; }
+    .viewer-placeholder h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 12px; }
+    .viewer-placeholder p { font-size: 0.95rem; color: var(--text-secondary); max-width: 500px; margin: 0 auto 32px; line-height: 1.6; }
+    .tech-badge {
+      display: inline-block;
+      font-family: var(--font-mono); font-size: 0.65rem;
+      background: var(--bg-card-2); border: 1px solid var(--border-hover);
+      color: var(--text-secondary); padding: 6px 14px; border-radius: 20px;
+      margin: 4px; letter-spacing: 0.5px;
+    }
+    .tech-badge.active { background: var(--accent-red-dim); color: var(--accent-red); border-color: rgba(220,38,38,0.3); }
+
+    /* CTA */
+    #cta-med {
+      padding: 100px 5%;
+    }
+    .cta-med-box {
+      background: var(--bg-card); border: 1px solid var(--border-fine);
+      border-radius: var(--radius-lg); padding: 60px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-med-box::before {
+      content: "";
+      position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(220,38,38,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-med-box h2 { font-size: 2rem; font-weight: 900; margin-bottom: 12px; }
+    .cta-med-box p { font-size: 1rem; color: var(--text-secondary); margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    footer {
+      border-top: 1px solid var(--border-fine);
+      padding: 60px 5% 40px;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px;
+    }
+    .footer-brand p { font-size: 0.83rem; color: var(--text-secondary); margin-top: 12px; line-height: 1.6; max-width: 280px; }
+    .footer-col h4 { font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { font-size: 0.83rem; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--accent-cyan); }
+    .footer-bottom {
+      border-top: 1px solid var(--border-fine);
+      padding: 20px 5%; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem; color: var(--text-muted);
+    }
+    .footer-bottom a { color: var(--accent-cyan); text-decoration: none; }
+
+    @media (max-width: 1024px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .atlas-grid { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      footer { grid-template-columns: 1fr; }
+      .cta-med-box, .viewer-placeholder { padding: 32px 24px; }
+    }
+
+    #toast {
+      position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+      background: var(--bg-card-2); border: 1px solid rgba(220,38,38,0.3);
+      color: var(--accent-red); padding: 14px 24px; border-radius: var(--radius);
+      font-size: 0.85rem; font-family: var(--font-mono);
+      transform: translateY(100px); opacity: 0;
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+      pointer-events: none; max-width: 320px;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(4,4,6,0.85); backdrop-filter: blur(16px);
+      z-index: 1000; display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal-content {
+      background: var(--bg-card); border: 1px solid var(--border-fine);
+      width: 90%; max-width: 540px; border-radius: var(--radius-lg);
+      padding: 40px; position: relative; overflow-y: auto;
+      transform: scale(0.95) translateY(20px); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 50px rgba(0,229,255,0.03);
+    }
+    .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+    .modal-close {
+      position: absolute; top: 20px; right: 20px; background: transparent;
+      border: 1px solid var(--border-fine); color: var(--text-secondary);
+      width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .modal-close:hover { background: var(--accent-red-dim); color: var(--accent-red); border-color: var(--accent-red); transform: rotate(90deg); }
+    .modal-badge {
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 1.5px;
+      color: var(--accent-cyan); background: var(--accent-cyan-dim);
+      border: 1px solid rgba(0,229,255,0.2); display: inline-block;
+      padding: 4px 10px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .modal-header h2 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .modal-header p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.5; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); letter-spacing: 0.5px; text-transform: uppercase; }
+    .form-group input {
+      background: var(--bg-deep); border: 1px solid var(--border-fine);
+      color: var(--text-primary); padding: 12px 16px; border-radius: 8px;
+      font-family: var(--font-sans); font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus { border-color: var(--accent-red); }
+    .submit-btn {
+      width: 100%; background: var(--accent-red); color: #fff;
+      border: none; padding: 14px; border-radius: 8px;
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; letter-spacing: 0.5px; margin-top: 10px; transition: all 0.2s;
+    }
+    .submit-btn:hover { background: #ef4444; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(220,38,38,0.25); }
+    .form-success-msg { text-align: center; padding: 20px 0; }
+    .success-icon {
+      width: 64px; height: 64px; background: var(--accent-red-dim);
+      border: 1px solid rgba(220,38,38,0.2); color: var(--accent-red);
+      font-size: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .form-success-msg h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; }
+    .form-success-msg p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<div id="toast">⚡ Consulta enviada</div>
+
+<div id="contactModal" class="modal-overlay" onclick="closeContactModalOnOverlay(event)">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeContactModal()">&times;</button>
+    <div id="modalFormContent">
+      <div class="modal-header">
+        <span class="modal-badge">CONTACTO MEDICINA DIGITAL</span>
+        <h2 id="modalTitle">Solicitar Información</h2>
+        <p id="modalSubtitle">Conecta con nuestro equipo de anatomía digital y simulación médica.</p>
+      </div>
+      <form id="contactForm" onsubmit="submitContactForm(event)">
+        <input type="hidden" id="formInterest" name="interest" value="">
+        <div class="form-group">
+          <label for="formName">Nombre completo</label>
+          <input type="text" id="formName" name="name" placeholder="Ej. Dr. Juan Pérez" required>
+        </div>
+        <div class="form-group">
+          <label for="formCompany">Institución / Universidad</label>
+          <input type="text" id="formCompany" name="company" placeholder="Ej. UNMSM, Clínica San Pablo" required>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="formEmail">Correo institucional</label>
+            <input type="email" id="formEmail" name="email" placeholder="juan@universidad.edu" required>
+          </div>
+          <div class="form-group">
+            <label for="formPhone">Teléfono</label>
+            <input type="tel" id="formPhone" name="phone" placeholder="+51 987 654 321" required>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Enviar Consulta →</button>
+      </form>
+    </div>
+    <div id="formSuccess" class="form-success-msg" style="display: none;">
+      <div class="success-icon">✓</div>
+      <h3>Consulta Enviada</h3>
+      <p>Un especialista en anatomía digital se comunicará contigo en las próximas 2 horas hábiles.</p>
+      <button class="btn-primary" onclick="closeContactModal()" style="margin-top: 20px; width: 100%;">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="/">
+    <img src="/assets/logo.png" alt="Pistón Quarks" class="nav-logo">
+    <span class="nav-name">PISTÓN <span>QUARKS</span></span>
+    <span class="nav-badge">MEDICINA</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#atlas">Atlas Digital</a></li>
+    <li><a href="#viewer">Visor 3D</a></li>
+    <li><a href="#cta-med">Contacto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openContactModal('Medicina - Información General')">Información →</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-tag">🩻 Anatomía Digital · Precisión Quirúrgica</div>
+    <h1 class="hero-h1">
+      El cuerpo humano,<br>
+      <span class="line-accent">en píxeles soberanos.</span>
+    </h1>
+    <p class="hero-body">
+      Visualizador interactivo de esqueleto humano en 3D de ultra-alta definición. Selecciona cada hueso, explora su nomenclatura, inserciones musculares, irrigación y biomecánica. Diseñado para educación médica y simulación pre-quirúrgica.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('atlas').scrollIntoView({behavior:'smooth'})">Explorar Atlas →</button>
+      <button class="btn-secondary" onclick="document.getElementById('cta-med').scrollIntoView({behavior:'smooth'})">Solicitar Demo</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">206</div>
+        <div class="stat-label">Huesos modelados</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8K</div>
+        <div class="stat-label">Resolución de textura</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0.1mm</div>
+        <div class="stat-label">Precisión anatómica</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual" id="skeleton-container">
+    <div id="skeleton-fallback" class="skeleton-fallback">
+      <div class="skeleton-fallback-icon">🦴</div>
+      <h3>Esqueleto Digital Piston Quarks</h3>
+      <p>Visor 3D de alta definición. Próximamente: selección interactiva de cada hueso con detalles anatómicos completos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ATLAS -->
+<section id="atlas">
+  <div class="section-tag">Atlas Digital</div>
+  <h2 class="section-h2">Anatomía esquelética interactiva.</h2>
+  <p class="section-sub">Cada hueso del cuerpo humano modelado con precisión quirúrgica para educación y simulación.</p>
+
+  <div class="atlas-grid">
+    <div class="atlas-info">
+      <h3>Explora el esqueleto como nunca antes</h3>
+      <p>El Atlas Digital Piston Quarks convierte el estudio de la anatomía en una experiencia interactiva 3D. No más láminas estáticas ni modelos de plástico: huesos reales, datos reales, interacción real.</p>
+      <div class="atlas-features">
+        <div class="atlas-feature">
+          <div class="atlas-feature-icon">🖱️</div>
+          <div>
+            <h4>Selección por clic</h4>
+            <p>Cada hueso es un objeto 3D seleccionable. Haz clic para ver nombre, función, inserciones y más.</p>
+          </div>
+        </div>
+        <div class="atlas-feature">
+          <div class="atlas-feature-icon">🔍</div>
+          <div>
+            <h4>Zoom quirúrgico</h4>
+            <p>Acércate a nivel microscópico. Ve la textura ósea, los forámenes y las crestas con claridad absoluta.</p>
+          </div>
+        </div>
+        <div class="atlas-feature">
+          <div class="atlas-feature-icon">📚</div>
+          <div>
+            <h4>Fichas anatómicas</h4>
+            <p>Nombre en latín y español, tipo de hueso, inserciones musculares, irrigación y variantes anatómicas.</p>
+          </div>
+        </div>
+        <div class="atlas-feature">
+          <div class="atlas-feature-icon">🔗</div>
+          <div>
+            <h4>Sistema de articulaciones</h4>
+            <p>Visualiza cómo se conectan los huesos. Modo explosión para entender la mecánica articular.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="atlas-visual">
+      <div class="atlas-visual-icon">🦴</div>
+      <h3>206 huesos · 1 plataforma</h3>
+      <p>Modelado basado en segmentaciones reales de CT y MRI. Precisión validada por anatomistas.</p>
+      <div style="margin-top: 24px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+        <span class="tech-badge active">Cráneo</span>
+        <span class="tech-badge">Columna</span>
+        <span class="tech-badge">Tórax</span>
+        <span class="tech-badge">Miembros</span>
+        <span class="tech-badge">Pelvis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEWER PLACEHOLDER -->
+<section id="viewer">
+  <div class="section-tag">Visor 3D</div>
+  <h2 class="section-h2">Esqueleto interactivo.</h2>
+  <p class="section-sub">Próximamente: visor 3D completo con selección ósea, fichas anatómicas y modo estudio.</p>
+  <div class="viewer-placeholder">
+    <div class="viewer-icon">🦴</div>
+    <h3>🔄 Integración de modelo 3D en progreso</h3>
+    <p>El esqueleto 3D de alta definición se está modelando en Blender con precisión anatómica. Una vez completado, se integrará vía Three.js con detección de colisiones por rayo (raycasting) para seleccionar cada hueso individualmente.</p>
+    <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;">
+      <span class="tech-badge active">Blender</span>
+      <span class="tech-badge active">Three.js</span>
+      <span class="tech-badge active">Raycaster</span>
+      <span class="tech-badge">GLTF</span>
+      <span class="tech-badge">DRACO</span>
+      <span class="tech-badge">GLSL</span>
+    </div>
+    <button class="btn-primary" onclick="openContactModal('Medicina - Notificar cuando esté listo')">Notificarme cuando esté listo →</button>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta-med">
+  <div class="cta-med-box">
+    <h2>¿Listo para la <span style="color: var(--accent-red);">revolución anatómica</span>?</h2>
+    <p>Sé el primero en acceder al Atlas Digital Piston Quarks. Universidades, hospitales y centros de simulación tienen acceso prioritario.</p>
+    <button class="btn-primary" onclick="openContactModal('Medicina - Acceso Prioritario')" style="font-size: 1rem; padding: 16px 40px;">
+      Solicitar Acceso Prioritario →
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <img src="/assets/logo.png" alt="Pistón Quarks" style="height:36px;width:36px;border-radius:6px;">
+      <strong style="font-size:1rem">PISTÓN <span style="color:var(--accent-cyan)">QUARKS</span></strong>
+    </div>
+    <p>Anatomía digital y simulación médica soberana. Lima, Perú.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Medicina</h4>
+    <ul>
+      <li><a href="#atlas">Atlas Digital</a></li>
+      <li><a href="#viewer">Visor 3D</a></li>
+      <li><a href="#cta-med">Contacto</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Compañía</h4>
+    <ul>
+      <li><a href="/">Store Principal</a></li>
+      <li><a href="#">Pistón Quarks</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Verticales</h4>
+    <ul>
+      <li><a href="/energia/">Energía</a></li>
+      <li><a href="/importaciones/">Importaciones</a></li>
+      <li><a href="/impresion-3d/">Impresión 3D</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Productos</h4>
+    <ul>
+      <li><a href="/pos/">POS Universal</a></li>
+      <li><a href="/rony/">Portafolio</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 Pistón Quarks · Cristian Rony Valverde V. · Lima, Perú</span>
+  <span><a href="/">pistonquarks.store</a></span>
+</div>
+
+<script>
+  let toastTimeout;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = '⚡ ' + msg;
+    t.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  function openContactModal(interest) {
+    document.getElementById('formInterest').value = interest || '';
+    document.getElementById('modalTitle').textContent = 'Solicitar Información';
+    if(interest) {
+      document.getElementById('modalSubtitle').innerHTML = 'Interés en: <strong style="color: var(--accent-red);">' + interest + '</strong>. Te contactaremos pronto.';
+    }
+    document.getElementById('contactForm').reset();
+    document.getElementById('modalFormContent').style.display = 'block';
+    document.getElementById('formSuccess').style.display = 'none';
+    document.getElementById('contactModal').classList.add('active');
+  }
+
+  function closeContactModal() {
+    document.getElementById('contactModal').classList.remove('active');
+  }
+
+  function closeContactModalOnOverlay(e) {
+    if (e.target === document.getElementById('contactModal')) {
+      closeContactModal();
+    }
+  }
+
+  function submitContactForm(e) {
+    e.preventDefault();
+    const name = document.getElementById('formName').value;
+    const company = document.getElementById('formCompany').value;
+    const email = document.getElementById('formEmail').value;
+    const phone = document.getElementById('formPhone').value;
+    const interest = document.getElementById('formInterest').value;
+    console.log('Medicina Lead:', { name, company, email, phone, interest });
+    document.getElementById('modalFormContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    showToast('¡Consulta recibida!');
+  }
+</script>
+</body>
+</html>

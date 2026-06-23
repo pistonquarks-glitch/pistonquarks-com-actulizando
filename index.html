@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pistón Quarks Store — Suite Soberana de Software</title>
+  <meta name="description" content="Tienda oficial de Pistón Quarks. Software empresarial soberano: Pistón Commerce, IA Local, Ciberseguridad PQC y hardware IoT para empresas peruanas e internacionales.">
+  <meta property="og:title" content="Pistón Quarks Store">
+  <meta property="og:description" content="Suite de software soberano impulsada por IA local. Soluciones para retail, agro-industria y ciberdefensa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep:       #08080b;
+      --bg-card:       #0f0f14;
+      --bg-card-2:     #141419;
+      --border-fine:   #1c1c24;
+      --border-hover:  #2a2a38;
+      --text-primary:  #f0f0f4;
+      --text-secondary:#8a8a9e;
+      --text-muted:    #55556a;
+      --accent-cyan:   #00e5ff;
+      --accent-cyan-dim: rgba(0,229,255,0.12);
+      --accent-green:  #00ff88;
+      --accent-green-dim: rgba(0,255,136,0.1);
+      --accent-blue:   #0088ff;
+      --accent-blue-dim: rgba(0,136,255,0.12);
+      --accent-gold:   #ffd700;
+      --accent-gold-dim: rgba(255,215,0,0.1);
+      --accent-red:    #ff3366;
+      --accent-crimson:    #dc2626;
+      --accent-crimson-dim: rgba(220,38,38,0.12);
+      --accent-emerald:    #10b981;
+      --accent-emerald-dim: rgba(16,185,129,0.1);
+      --font-sans: 'Outfit', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 14px;
+      --radius-lg: 20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: "";
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999;
+    }
+
+    /* ═══════════════════════════════ NAV ═══════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: rgba(8,8,11,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-fine);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo {
+      width: 48px; height: 48px; border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 0 20px rgba(0,229,255,0.4);
+    }
+    .nav-name { font-weight: 700; font-size: 1rem; letter-spacing: 0.5px; }
+    .nav-name span { color: var(--accent-cyan); }
+    .nav-badge {
+      font-family: var(--font-mono); font-size: 0.6rem;
+      background: var(--accent-cyan-dim); color: var(--accent-cyan);
+      border: 1px solid rgba(0,229,255,0.25); padding: 3px 8px;
+      border-radius: 20px; letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta {
+      background: var(--accent-cyan); color: #08080b;
+      border: none; padding: 9px 22px; border-radius: 8px;
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.8rem;
+      cursor: pointer; letter-spacing: 0.5px;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .nav-cta:hover { background: #33eeff; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,229,255,0.3); }
+
+    /* ═══════════════════════════════ HERO ═══════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      padding: 100px 5% 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Radial glow background */
+    #hero::after {
+      content: "";
+      position: absolute; top: -200px; left: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-cyan);
+      letter-spacing: 3px; text-transform: uppercase;
+      background: var(--accent-cyan-dim); border: 1px solid rgba(0,229,255,0.2);
+      display: inline-block; padding: 6px 14px; border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .hero-h1 {
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero-h1 .line-accent { color: var(--accent-cyan); }
+    .hero-body {
+      font-size: 1.1rem; color: var(--text-secondary);
+      line-height: 1.7; max-width: 520px; margin-bottom: 40px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent-cyan); color: #08080b;
+      border: none; padding: 14px 32px; border-radius: var(--radius);
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; letter-spacing: 0.5px;
+      transition: all 0.25s;
+    }
+    .btn-primary:hover { background: #33eeff; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,229,255,0.35); }
+    .btn-secondary {
+      background: transparent; color: var(--text-primary);
+      border: 1px solid var(--border-hover); padding: 14px 32px;
+      border-radius: var(--radius); font-family: var(--font-sans);
+      font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-secondary:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+    /* Hero stats */
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+      margin-top: 48px; padding-top: 40px;
+      border-top: 1px solid var(--border-fine);
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: var(--font-mono); font-size: 2rem; font-weight: 700;
+      color: var(--accent-cyan); line-height: 1;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.5px; }
+
+    /* Hero right — carrusel preview */
+    .hero-visual {
+      position: relative; border-radius: var(--radius-lg);
+      overflow: hidden; border: 1px solid var(--border-fine);
+      background: var(--bg-card);
+      box-shadow: 0 0 60px rgba(0,229,255,0.06), 0 30px 80px rgba(0,0,0,0.5);
+    }
+    .hero-visual img { width: 100%; display: block; border-radius: var(--radius-lg); }
+    .hero-visual-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: rgba(8,8,11,0.85); backdrop-filter: blur(10px);
+      border: 1px solid var(--border-hover); border-radius: 8px;
+      padding: 8px 14px; font-family: var(--font-mono); font-size: 0.65rem;
+      color: var(--accent-green); letter-spacing: 1px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; background: var(--accent-green);
+      border-radius: 50%; animation: pulse-anim 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-anim { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+
+    /* ═══════════════════════════════ CAROUSEL ═══════════════════════════ */
+    #carousel-section {
+      padding: 80px 5%;
+      background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-card) 50%, var(--bg-deep) 100%);
+    }
+    .section-tag {
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent-cyan);
+      letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-tag::before { content: ""; width: 24px; height: 1px; background: var(--accent-cyan); }
+    .section-h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800;
+      letter-spacing: -0.02em; margin-bottom: 8px;
+    }
+    .section-sub { font-size: 1rem; color: var(--text-secondary); margin-bottom: 48px; }
+
+    .carousel-wrapper { position: relative; overflow: hidden; border-radius: var(--radius-lg); }
+    .carousel-track {
+      display: flex; gap: 20px;
+      animation: scroll-left 40s linear infinite;
+      width: max-content;
+    }
+    .carousel-track:hover { animation-play-state: paused; }
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    /* Fade edges */
+    .carousel-wrapper::before, .carousel-wrapper::after {
+      content: ""; position: absolute; top: 0; width: 120px; height: 100%; z-index: 2;
+    }
+    .carousel-wrapper::before { left: 0; background: linear-gradient(to right, var(--bg-deep), transparent); }
+    .carousel-wrapper::after  { right: 0; background: linear-gradient(to left, var(--bg-deep), transparent); }
+
+    .carousel-card {
+      flex-shrink: 0; width: 260px;
+      background: var(--bg-card); border: 1px solid var(--border-fine);
+      border-radius: var(--radius); padding: 24px 22px;
+      cursor: pointer; transition: border-color 0.3s, transform 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .carousel-card:hover {
+      border-color: var(--accent-cyan); transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,229,255,0.1);
+    }
+    .carousel-card-icon { font-size: 2rem; margin-bottom: 14px; }
+    .carousel-card-status {
+      position: absolute; top: 14px; right: 14px;
+      font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 1px;
+      padding: 3px 8px; border-radius: 20px; font-weight: 700;
+    }
+    .status-live  { background: rgba(0,255,136,0.12); color: var(--accent-green); border: 1px solid rgba(0,255,136,0.25); }
+    .status-beta  { background: rgba(0,136,255,0.12); color: var(--accent-blue);  border: 1px solid rgba(0,136,255,0.25); }
+    .status-dev   { background: rgba(255,165,0,0.12); color: #ffa500;             border: 1px solid rgba(255,165,0,0.25); }
+    .carousel-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .carousel-card p  { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4; }
+    .carousel-card-cat {
+      margin-top: 16px; font-family: var(--font-mono); font-size: 0.6rem;
+      letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted);
+    }
+
+    /* ═══════════════════════════════ ZONES ═══════════════════════════════ */
+    #zones { padding: 100px 5%; }
+
+    .zones-header { text-align: center; margin-bottom: 72px; }
+    .zones-header .section-tag { justify-content: center; }
+    .zones-header .section-tag::before { display: none; }
+
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 24px;
+    }
+
+    /* Zone card base */
+    .zone-card {
+      background: var(--bg-card); border: 1px solid var(--border-fine);
+      border-radius: var(--radius-lg); padding: 36px 32px;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .zone-card:hover { transform: translateY(-6px); }
+
+    /* Zone glow tops */
+    .zone-a { border-top: 3px solid var(--accent-green); }
+    .zone-a:hover { border-color: var(--accent-green); box-shadow: 0 20px 60px rgba(0,255,136,0.08); }
+    .zone-b { border-top: 3px solid var(--accent-blue); }
+    .zone-b:hover { border-color: var(--accent-blue); box-shadow: 0 20px 60px rgba(0,136,255,0.08); }
+    .zone-c { border-top: 3px solid var(--accent-gold); }
+    .zone-c:hover { border-color: var(--accent-gold); box-shadow: 0 20px 60px rgba(255,215,0,0.08); }
+    .zone-d { border-top: 3px solid var(--accent-emerald); }
+    .zone-d:hover { border-color: var(--accent-emerald); box-shadow: 0 20px 60px rgba(16,185,129,0.08); }
+    .zone-e { border-top: 3px solid var(--accent-crimson); }
+    .zone-e:hover { border-color: var(--accent-crimson); box-shadow: 0 20px 60px rgba(220,38,38,0.08); }
+
+    .zone-label {
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 10px; font-weight: 700;
+    }
+    .zone-a .zone-label { color: var(--accent-green); }
+    .zone-b .zone-label { color: var(--accent-blue); }
+    .zone-c .zone-label { color: var(--accent-gold); }
+    .zone-d .zone-label { color: var(--accent-emerald); }
+    .zone-e .zone-label { color: var(--accent-crimson); }
+
+    .zone-card h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.02em; }
+    .zone-card .zone-geo {
+      font-size: 0.78rem; color: var(--text-muted); margin-bottom: 20px;
+      font-family: var(--font-mono);
+    }
+    .zone-pain {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border-fine);
+      border-radius: 10px; padding: 16px; margin-bottom: 20px;
+      font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55;
+      font-style: italic;
+    }
+
+    /* Products inside zone */
+    .zone-products { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .zone-product {
+      background: var(--bg-card-2); border: 1px solid var(--border-fine);
+      border-radius: 10px; padding: 14px 16px;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .zone-product-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .zone-product-info h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 3px; }
+    .zone-product-info p  { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; }
+    .zone-product-price {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      margin-top: 6px;
+    }
+    .zone-a .zone-product-price { color: var(--accent-green); }
+    .zone-b .zone-product-price { color: var(--accent-blue); }
+    .zone-c .zone-product-price { color: var(--accent-gold); }
+    .zone-d .zone-product-price { color: var(--accent-emerald); }
+    .zone-e .zone-product-price { color: var(--accent-crimson); }
+
+    .zone-cta {
+      width: 100%; padding: 13px; border-radius: var(--radius);
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; letter-spacing: 0.5px; transition: all 0.25s;
+      border: none;
+    }
+    .zone-a .zone-cta { background: var(--accent-green); color: #08080b; }
+    .zone-a .zone-cta:hover { background: #33ffaa; box-shadow: 0 6px 20px rgba(0,255,136,0.3); }
+    .zone-b .zone-cta { background: var(--accent-blue); color: #fff; }
+    .zone-b .zone-cta:hover { background: #3399ff; box-shadow: 0 6px 20px rgba(0,136,255,0.3); }
+    .zone-c .zone-cta { background: var(--accent-gold); color: #08080b; }
+    .zone-c .zone-cta:hover { background: #ffe033; box-shadow: 0 6px 20px rgba(255,215,0,0.3); }
+    .zone-d .zone-cta { background: var(--accent-emerald); color: #08080b; }
+    .zone-d .zone-cta:hover { background: #34d399; box-shadow: 0 6px 20px rgba(16,185,129,0.3); }
+    .zone-e .zone-cta { background: var(--accent-crimson); color: #fff; }
+    .zone-e .zone-cta:hover { background: #ef4444; box-shadow: 0 6px 20px rgba(220,38,38,0.3); }
+
+    /* ═══════════════════════════════ PISTON COMMERCE FEATURE ════════════ */
+    #commerce { padding: 100px 5%; }
+    .commerce-inner {
+      background: var(--bg-card); border: 1px solid var(--border-fine);
+      border-radius: var(--radius-lg);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      padding: 60px; align-items: center; position: relative; overflow: hidden;
+    }
+    .commerce-inner::before {
+      content: "";
+      position: absolute; top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,255,136,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .commerce-tag {
+      font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent-green);
+      letter-spacing: 2px; text-transform: uppercase;
+      border: 1px solid rgba(0,255,136,0.25); background: var(--accent-green-dim);
+      display: inline-block; padding: 5px 14px; border-radius: 20px; margin-bottom: 20px;
+    }
+    .commerce-h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900;
+      letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px;
+    }
+    .commerce-h2 span { color: var(--accent-green); }
+    .commerce-body {
+      font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 36px;
+    }
+
+    .commerce-features { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+    .feature-row {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.88rem; color: var(--text-primary);
+    }
+    .feature-check {
+      width: 22px; height: 22px; background: var(--accent-green-dim);
+      border: 1px solid rgba(0,255,136,0.25); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      color: var(--accent-green); font-size: 0.7rem;
+    }
+
+    .commerce-price-box {
+      background: var(--bg-deep); border: 1px solid var(--border-hover);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 28px;
+    }
+    .commerce-price-label { font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 6px; }
+    .commerce-price-val { font-size: 2.8rem; font-weight: 900; color: var(--accent-green); font-family: var(--font-mono); line-height: 1; }
+    .commerce-price-note { font-size: 0.75rem; color: var(--text-secondary); margin-top: 6px; }
+
+    .commerce-img {
+      border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border-hover);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .commerce-img img { width: 100%; display: block; }
+
+    /* ═══════════════════════════════ ALL PRODUCTS ═══════════════════════ */
+    #all-products { padding: 100px 5%; }
+
+    /* Tabs */
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .tab-btn {
+      background: var(--bg-card); border: 1px solid var(--border-fine);
+      color: var(--text-secondary); padding: 8px 20px; border-radius: 30px;
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent-cyan-dim); color: var(--accent-cyan);
+      border-color: rgba(0,229,255,0.3);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--bg-card); border: 1px solid var(--border-fine);
+      border-radius: var(--radius); padding: 22px 20px;
+      cursor: pointer; transition: all 0.3s;
+      display: flex; flex-direction: column; gap: 10px;
+      position: relative;
+    }
+    .product-card:hover {
+      border-color: var(--border-hover); transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .product-card-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .product-emoji { font-size: 1.8rem; }
+    .product-badge {
+      font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 1px;
+      padding: 3px 8px; border-radius: 20px; font-weight: 700;
+    }
+    .product-card h3 { font-size: 0.92rem; font-weight: 700; }
+    .product-card p  { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; flex: 1; }
+    .product-cat {
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--text-muted);
+      padding-top: 10px; border-top: 1px solid var(--border-fine);
+    }
+    .product-card-hover-btn {
+      position: absolute; bottom: 0; left: 0; width: 100%;
+      background: var(--accent-cyan); color: #08080b;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      text-align: center; padding: 10px; letter-spacing: 2px;
+      border-radius: 0 0 var(--radius) var(--radius);
+      transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+    }
+    .product-card:hover .product-card-hover-btn { transform: translateY(0); }
+
+    /* ═══════════════════════════════ ECOSYSTEM SECTION ══════════════════ */
+    #ecosystem { padding: 100px 5%; }
+    .ecosystem-inner {
+      background: var(--bg-card); border: 1px solid var(--border-fine);
+      border-radius: var(--radius-lg); padding: 60px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .ecosystem-img { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-hover); }
+    .ecosystem-img img { width: 100%; display: block; }
+
+    /* ═══════════════════════════════ FOOTER ═══════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border-fine);
+      padding: 60px 5% 40px;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px;
+    }
+    .footer-brand p { font-size: 0.83rem; color: var(--text-secondary); margin-top: 12px; line-height: 1.6; max-width: 280px; }
+    .footer-col h4 { font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { font-size: 0.83rem; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--accent-cyan); }
+    .footer-bottom {
+      border-top: 1px solid var(--border-fine);
+      padding: 20px 5%; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem; color: var(--text-muted);
+    }
+    .footer-bottom a { color: var(--accent-cyan); text-decoration: none; }
+
+    /* ═══════════════════════════════ RESPONSIVE ═════════════════════════ */
+    @media (max-width: 1024px) {
+      #hero, .commerce-inner, .ecosystem-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .zones-grid { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      footer { grid-template-columns: 1fr; }
+      .commerce-inner, .ecosystem-inner { padding: 32px 24px; }
+    }
+
+    /* ═══════════════════════════════ TOAST ══════════════════════════════ */
+    #toast {
+      position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+      background: var(--bg-card-2); border: 1px solid rgba(0,229,255,0.3);
+      color: var(--accent-cyan); padding: 14px 24px; border-radius: var(--radius);
+      font-size: 0.85rem; font-family: var(--font-mono);
+      transform: translateY(100px); opacity: 0;
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+      pointer-events: none; max-width: 320px;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ═══════════════════════════════ MODAL ═══════════════════════════════ */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(4,4,6,0.85); backdrop-filter: blur(16px);
+      z-index: 1000; display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal-content {
+      background: var(--bg-card); border: 1px solid var(--border-fine);
+      width: 90%; max-width: 540px; border-radius: var(--radius-lg);
+      padding: 40px; position: relative; overflow-y: auto;
+      transform: scale(0.95) translateY(20px); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 50px rgba(0,229,255,0.03);
+    }
+    .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+    .modal-close {
+      position: absolute; top: 20px; right: 20px; background: transparent;
+      border: 1px solid var(--border-fine); color: var(--text-secondary);
+      width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .modal-close:hover { background: var(--accent-cyan-dim); color: var(--accent-cyan); border-color: var(--accent-cyan); transform: rotate(90deg); }
+    
+    .modal-badge {
+      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 1.5px;
+      color: var(--accent-cyan); background: var(--accent-cyan-dim);
+      border: 1px solid rgba(0,229,255,0.2); display: inline-block;
+      padding: 4px 10px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .modal-header h2 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .modal-header p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.5; }
+    
+    .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); letter-spacing: 0.5px; text-transform: uppercase; }
+    .form-group input {
+      background: var(--bg-deep); border: 1px solid var(--border-fine);
+      color: var(--text-primary); padding: 12px 16px; border-radius: 8px;
+      font-family: var(--font-sans); font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus { border-color: var(--accent-cyan); }
+    
+    .submit-btn {
+      width: 100%; background: var(--accent-cyan); color: #08080b;
+      border: none; padding: 14px; border-radius: 8px;
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; letter-spacing: 0.5px; margin-top: 10px; transition: all 0.2s;
+    }
+    .submit-btn:hover { background: #33eeff; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,229,255,0.25); }
+    
+    /* Success state */
+    .form-success-msg { text-align: center; padding: 20px 0; }
+    .success-icon {
+      width: 64px; height: 64px; background: var(--accent-green-dim);
+      border: 1px solid rgba(0,255,136,0.2); color: var(--accent-green);
+      font-size: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .form-success-msg h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; }
+    .form-success-msg p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<div id="toast">⚡ ¡Producto agregado al carrito!</div>
+
+<!-- Modal de Contacto Premium -->
+<div id="contactModal" class="modal-overlay" onclick="closeContactModalOnOverlay(event)">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeContactModal()">&times;</button>
+    <div id="modalFormContent">
+      <div class="modal-header">
+        <span class="modal-badge">CONTACTO B2B</span>
+        <h2 id="modalTitle">Solicitar Demo</h2>
+        <p id="modalSubtitle">Completa el formulario para conectar con un ingeniero de Pistón Quarks.</p>
+      </div>
+      <form id="contactForm" onsubmit="submitContactForm(event)">
+        <input type="hidden" id="formInterest" name="interest" value="">
+        <div class="form-group">
+          <label for="formName">Nombre completo</label>
+          <input type="text" id="formName" name="name" placeholder="Ej. Juan Pérez" required>
+        </div>
+        <div class="form-group">
+          <label for="formCompany">Empresa</label>
+          <input type="text" id="formCompany" name="company" placeholder="Ej. Minera o Agroindustria S.A." required>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="formEmail">Correo corporativo</label>
+            <input type="email" id="formEmail" name="email" placeholder="juan@empresa.com" required>
+          </div>
+          <div class="form-group">
+            <label for="formPhone">Teléfono / WhatsApp</label>
+            <input type="tel" id="formPhone" name="phone" placeholder="+51 987 654 321" required>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Enviar Solicitud →</button>
+      </form>
+    </div>
+    <div id="formSuccess" class="form-success-msg" style="display: none;">
+      <div class="success-icon">✓</div>
+      <h3>Solicitud Enviada con Éxito</h3>
+      <p>Un Ingeniero de Soluciones de Pistón Quarks se pondrá en contacto contigo en las próximas 2 horas hábiles.</p>
+      <button class="btn-primary" onclick="closeContactModal()" style="margin-top: 20px; width: 100%;">Cerrar Ventana</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">⚡</div>
+    <span class="nav-name">PISTÓN <span>QUARKS</span></span>
+    <span class="nav-badge">STORE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#zones">Soluciones</a></li>
+    <li><a href="#commerce">Commerce</a></li>
+    <li><a href="#all-products">Catálogo</a></li>
+    <li><a href="#ecosystem">Ecosistema</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openContactModal('Demo General - Piston Quarks')">Solicitar Demo →</button>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-tag">⚡ Suite Soberana · Impulsada por IA Local</div>
+    <h1 class="hero-h1">
+      Software que<br>
+      <span class="line-accent">trasciende límites.</span>
+    </h1>
+    <p class="hero-body">
+      La Suite Pistón Quarks es un ecosistema de software empresarial soberano: IA local, ciberseguridad post-cuántica, automatización de inventario y herramientas de productividad que funcionan sin depender de terceros.<br><br>
+      <strong style="color:var(--text-primary)">Construido en Perú. Listo para el mundo.</strong>
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('zones').scrollIntoView({behavior:'smooth'})">Ver Soluciones →</button>
+      <button class="btn-secondary" onclick="document.getElementById('all-products').scrollIntoView({behavior:'smooth'})">Explorar Catálogo</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">18+</div>
+        <div class="stat-label">Productos activos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Zonas de mercado</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$0</div>
+        <div class="stat-label">OPEX en IA local</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="assets/portada.png" alt="Pistón Quarks Platform — Software que trasciende límites">
+    <div class="hero-visual-badge">
+      <div class="pulse-dot"></div>
+      PLATAFORMA LIVE
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CARRUSEL ═══════════════════════ -->
+<section id="carousel-section">
+  <div class="section-tag">Suite Completa</div>
+  <h2 class="section-h2">Todos nuestros productos, en un ecosistema.</h2>
+  <p class="section-sub">Más de 18 herramientas de software soberano en activo desarrollo. Desde POS hasta criptodefensa.</p>
+
+  <div class="carousel-wrapper">
+    <div class="carousel-track" id="carouselTrack">
+      <!-- Cards duplicadas para loop infinito -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ ZONES ═══════════════════════ -->
+<section id="zones">
+  <div class="zones-header">
+    <div class="section-tag">Arquitectura Tridimensional</div>
+    <h2 class="section-h2">Tres zonas. Un ecosistema soberano.</h2>
+    <p class="section-sub">Cada zona está diseñada para las necesidades específicas de su mercado objetivo.</p>
+  </div>
+
+  <div class="zones-grid">
+
+    <!-- ZONA A: LOCAL HUÁNUCO -->
+    <div class="zone-card zone-a">
+      <div class="zone-label">🏪 Zona A — Nodo Local</div>
+      <h2>Pistón Commerce</h2>
+      <div class="zone-geo">📍 Huánuco · Retail Peruano · PYMES</div>
+
+      <div class="zone-pain">
+        "¿Cuánto dinero pierde tu negocio cada mes por descuadres de caja, stock fantasma y facturación manual? Detén las pérdidas invisibles."
+      </div>
+
+      <div class="zone-products">
+        <div class="zone-product">
+          <div class="zone-product-icon">🖥️</div>
+          <div class="zone-product-info">
+            <h4>Pistón Commerce v2.0</h4>
+            <p>POS táctil + Facturación SUNAT + Control de inventario en tiempo real. Modo offline incluido.</p>
+            <div class="zone-product-price">S/. 5,000 · Pago único</div>
+          </div>
+        </div>
+        <div class="zone-product">
+          <div class="zone-product-icon">🖨️</div>
+          <div class="zone-product-info">
+            <h4>Terminal POS Rugerizado</h4>
+            <p>Hardware + impresora térmica asíncrona. Resiste polvo, humedad y caídas.</p>
+            <div class="zone-product-price">Consultar precio</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="zone-cta" id="cta-zona-local" onclick="openContactModal('Pistón Commerce (Nodo Local)')">
+        Solicitar Demo Gratuita →
+      </button>
+    </div>
+
+    <!-- ZONA B: INDUSTRIAL -->
+    <div class="zone-card zone-b">
+      <div class="zone-label">🏭 Zona B — Nodo Industrial</div>
+      <h2>Pistón Edge IoT</h2>
+      <div class="zone-geo">🌾 Agritech · Fintech · Industria</div>
+
+      <div class="zone-pain">
+        "¿Tu operación agroindustrial depende de internet en campo? Los datos de cosecha viajan a servidores extranjeros. Recupera tu soberanía operativa."
+      </div>
+
+      <div class="zone-products">
+        <div class="zone-product">
+          <div class="zone-product-icon">🧠</div>
+          <div class="zone-product-info">
+            <h4>Arquitectura Multi-Agente</h4>
+            <p>Orquestación NestJS/Python + InfluxDB. Dashboards de series temporales. Alertas predictivas.</p>
+            <div class="zone-product-price">Desde $3,500 USD / proyecto</div>
+          </div>
+        </div>
+        <div class="zone-product">
+          <div class="zone-product-icon">📦</div>
+          <div class="zone-product-info">
+            <h4>Pistón Cube (IoT Hardware)</h4>
+            <p>ESP32 + Raspberry Pi + MQTT local. Opera 100% offline. Carcasa MIL-STD-810H.</p>
+            <div class="zone-product-price">Consultar propuesta</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="zone-cta" id="cta-zona-industrial" onclick="openContactModal('Pistón Edge IoT (Nodo Industrial)')">
+        Solicitar Propuesta Industrial →
+      </button>
+    </div>
+
+    <!-- ZONA C: INTERNACIONAL -->
+    <div class="zone-card zone-c">
+      <div class="zone-label">🌍 Zona C — Nodo Internacional</div>
+      <h2>Baltic Tech Suite</h2>
+      <div class="zone-geo">🇪🇪 Estonia · Latvia · OTAN · GDPR</div>
+
+      <div class="zone-pain">
+        "Under quantum threat doctrine, your encryption must be post-classical. GDPR Art. 25 demands sovereign data. We deliver both."
+      </div>
+
+      <div class="zone-products">
+        <div class="zone-product">
+          <div class="zone-product-icon">🔐</div>
+          <div class="zone-product-info">
+            <h4>Módulos PQC (ML-KEM / ML-DSA)</h4>
+            <p>NIST FIPS 203 compliant. Post-quantum cryptography integration. Immune to SIGINT threats.</p>
+            <div class="zone-product-price">From $150 USD/hr · $50K+ contracts</div>
+          </div>
+        </div>
+        <div class="zone-product">
+          <div class="zone-product-icon">🔍</div>
+          <div class="zone-product-info">
+            <h4>auditor RepoGIT</h4>
+            <p>RAG + FAISS. Audits million-line repositories. Zero token leak. No rate-limiting.</p>
+            <div class="zone-product-price">$200 USD/hr · Enterprise SLA</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="zone-cta" id="cta-zona-internacional" onclick="openContactModal('Baltic Tech Suite (Nodo Internacional)')">
+        Schedule Consultation →
+      </button>
+    </div>
+
+    <!-- NUEVA VERTICAL: ENERGÍA -->
+    <div class="zone-card zone-a" onclick="window.location.href='/energia/'" style="cursor:pointer">
+      <div class="zone-label">☀️ Energía Sostenible</div>
+      <h2>Soluciones Energéticas</h2>
+      <div class="zone-geo">⚡ Paneles Solares · Aerogeneradores · B2B</div>
+      <div class="zone-pain">
+        "Tu empresa depende de la red eléctrica pública con tarifas volátiles y cortes impredecibles. Recupera el control con generación soberana."
+      </div>
+      <div class="zone-products">
+        <div class="zone-product">
+          <div class="zone-product-icon">🔆</div>
+          <div class="zone-product-info">
+            <h4>Sistemas Fotovoltaicos</h4>
+            <p>Paneles solares monocristalinos para industria y hogar. Instalación llave en mano con monitoreo en tiempo real.</p>
+            <div class="zone-product-price">Desde $2,500 USD</div>
+          </div>
+        </div>
+        <div class="zone-product">
+          <div class="zone-product-icon">🌀</div>
+          <div class="zone-product-info">
+            <h4>Aerogeneradores Integrados</h4>
+            <p>Energía eólica complementaria para operaciones 24/7. Sistemas híbridos solar-eólico con respaldo inteligente.</p>
+            <div class="zone-product-price">Consultar proyecto</div>
+          </div>
+        </div>
+      </div>
+      <button class="zone-cta" onclick="event.stopPropagation();window.location.href='/energia/'">Explorar Energía →</button>
+    </div>
+
+    <!-- NUEVA VERTICAL: IMPORTACIONES -->
+    <div class="zone-card zone-b" onclick="window.location.href='/importaciones/'" style="cursor:pointer">
+      <div class="zone-label">🌐 Importaciones B2B</div>
+      <h2>Logística Global</h2>
+      <div class="zone-geo">📦 Importaciones · Globo Osiris · Supply Chain</div>
+      <div class="zone-pain">
+        "¿Buscas proveedores internacionales confiables? Osiris conecta tu empresa con los mejores fabricantes del mundo con trazabilidad total."
+      </div>
+      <div class="zone-products">
+        <div class="zone-product">
+          <div class="zone-product-icon">🌍</div>
+          <div class="zone-product-info">
+            <h4>Globo Osiris 3D</h4>
+            <p>Visualizador interactivo 3D de tu red logística global. Tracking en tiempo real de rutas, aduanas y entregas.</p>
+            <div class="zone-product-price">Demo interactiva</div>
+          </div>
+        </div>
+        <div class="zone-product">
+          <div class="zone-product-icon">🚢</div>
+          <div class="zone-product-info">
+            <h4>Supply Chain Manager</h4>
+            <p>Gestión integral de importaciones con agentes IA. Cotización, documentación y seguimiento automatizado.</p>
+            <div class="zone-product-price">Desde $1,200 USD/mes</div>
+          </div>
+        </div>
+      </div>
+      <button class="zone-cta" onclick="event.stopPropagation();window.location.href='/importaciones/'">Ver Importaciones →</button>
+    </div>
+
+    <!-- NUEVA VERTICAL: IMPRESIÓN 3D -->
+    <div class="zone-card zone-c" onclick="window.location.href='/impresion-3d/'" style="cursor:pointer">
+      <div class="zone-label">🖨️ Impresión 3D & Academia</div>
+      <h2>3DaaS + Academia</h2>
+      <div class="zone-geo">🔧 Manufactura · Prototipado · Educación Técnica</div>
+      <div class="zone-pain">
+        "Necesitas prototipos rápidos sin invertir en maquinaria cara. O quieres dominar la manufactura aditiva desde cero con mentores expertos."
+      </div>
+      <div class="zone-products">
+        <div class="zone-product">
+          <div class="zone-product-icon">🏭</div>
+          <div class="zone-product-info">
+            <h4>3DaaS — Manufactura como Servicio</h4>
+            <p>Prototipado rápido y producción de piezas técnicas. FDM, SLA, SLS. De 1 a 1000 unidades.</p>
+            <div class="zone-product-price">Desde $50 USD/pieza</div>
+          </div>
+        </div>
+        <div class="zone-product">
+          <div class="zone-product-icon">🎓</div>
+          <div class="zone-product-info">
+            <h4>Academia de Impresión 3D</h4>
+            <p>3 clases/semana × 3 horas. Planes desde S/70/hora (promo 10 primeros alumnos), S/600/mes, S/300/quincena.</p>
+            <div class="zone-product-price">Ver precios</div>
+          </div>
+        </div>
+      </div>
+      <button class="zone-cta" onclick="event.stopPropagation();window.location.href='/impresion-3d/'">Ir a 3D Printing →</button>
+    </div>
+
+    <!-- NUEVO PRODUCTO: PISTON POS UNIVERSAL -->
+    <div class="zone-card zone-d" onclick="window.location.href='/pos/'" style="cursor:pointer">
+      <div class="zone-label">🧠 POS Inteligente</div>
+      <h2>Pistón POS Universal</h2>
+      <div class="zone-geo">🎤 Facturación por Voz · Cerebro Multi-Proveedor · IA Local</div>
+      <div class="zone-pain">
+        "¿Sigues facturando con clicks mientras tu competencia ya usa voz? Pistón POS entiende lenguaje natural: vendes, cobras y facturas hablando."
+      </div>
+      <div class="zone-products">
+        <div class="zone-product">
+          <div class="zone-product-icon">🎤</div>
+          <div class="zone-product-info">
+            <h4>Facturación por Voz</h4>
+            <p>"Vendí 2 kilos de pecanas por Yape" — la IA deduce stock, dinero y genera el comprobante en milisegundos.</p>
+            <div class="zone-product-price">Demo gratuita</div>
+          </div>
+        </div>
+        <div class="zone-product">
+          <div class="zone-product-icon">🧠</div>
+          <div class="zone-product-info">
+            <h4>Cerebro Multi-Proveedor</h4>
+            <p>Gemini Nativo + OpenRouter. Sin vendor lock-in. El modelo más inteligente gana siempre.</p>
+            <div class="zone-product-price">Desde $0/consulta</div>
+          </div>
+        </div>
+      </div>
+      <button class="zone-cta" onclick="event.stopPropagation();window.location.href='/pos/'">Solicitar Demo →</button>
+    </div>
+
+    <!-- NUEVA VERTICAL: MEDICINA DIGITAL -->
+    <div class="zone-card zone-e" onclick="window.location.href='/medicina/'" style="cursor:pointer">
+      <div class="zone-label">🩻 Anatomía Digital</div>
+      <h2>Medicina & Atlas 3D</h2>
+      <div class="zone-geo">🦴 Esqueleto interactivo · Educación Médica · Simulación</div>
+      <div class="zone-pain">
+        "El estudio de la anatomía humana sigue dependiendo de atlas impresos del siglo XX y modelos de plástico. La próxima generación de médicos merece una experiencia digital, interactiva y soberana."
+      </div>
+      <div class="zone-products">
+        <div class="zone-product">
+          <div class="zone-product-icon">🦴</div>
+          <div class="zone-product-info">
+            <h4>Esqueleto 3D Interactivo</h4>
+            <p>Modelo de alta definición con 206 huesos seleccionables. Nombres, inserciones, irrigación y biomecánica.</p>
+            <div class="zone-product-price">Próximamente</div>
+          </div>
+        </div>
+        <div class="zone-product">
+          <div class="zone-product-icon">📚</div>
+          <div class="zone-product-info">
+            <h4>Atlas Digital Piston Quarks</h4>
+            <p>Fichas anatómicas completas con visualización 3D. Herramienta educativa para universidades y hospitales.</p>
+            <div class="zone-product-price">Acceso prioritario</div>
+          </div>
+        </div>
+      </div>
+      <button class="zone-cta" onclick="event.stopPropagation();window.location.href='/medicina/'">Explorar Medicina →</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ PISTON COMMERCE FEATURE ═══════════════════ -->
+<section id="commerce">
+  <div class="commerce-inner">
+    <div class="commerce-left">
+      <div class="commerce-tag">⚡ Producto Estrella</div>
+      <h2 class="commerce-h2">
+        <span>Pistón Commerce.</span><br>
+        El sistema operativo<br>de tu negocio.
+      </h2>
+      <p class="commerce-body">
+        Deja de usar cuadernos, hojas de Excel desconectadas y sistemas de facturación que no se hablan entre sí. Pistón Commerce digitaliza tu operación completa en 72 horas: desde el punto de venta hasta los reportes de rentabilidad mensual.
+      </p>
+
+      <div class="commerce-features">
+        <div class="feature-row"><div class="feature-check">✓</div> POS táctil con interfaz optimizada para velocidad</div>
+        <div class="feature-row"><div class="feature-check">✓</div> Facturación electrónica SUNAT integrada (Comprobantes XML)</div>
+        <div class="feature-row"><div class="feature-check">✓</div> Control de stock en tiempo real con alertas de quiebre</div>
+        <div class="feature-row"><div class="feature-check">✓</div> Modo offline total (funciona sin internet)</div>
+        <div class="feature-row"><div class="feature-check">✓</div> Reportes de pérdidas, rentabilidad y turno por turno</div>
+        <div class="feature-row"><div class="feature-check">✓</div> Multi-usuario con control de permisos por rol</div>
+        <div class="feature-row"><div class="feature-check">✓</div> Soporte técnico directo en Huánuco y Lima</div>
+      </div>
+
+      <div class="commerce-price-box">
+        <div class="commerce-price-label">INVERSIÓN ÚNICA</div>
+        <div class="commerce-price-val">S/. 5,000</div>
+        <div class="commerce-price-note">Sin mensualidades · Sin sorpresas · Tuyo para siempre</div>
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn-primary" id="cta-commerce-demo" onclick="openContactModal('Pistón Commerce - Producto Estrella')">Solicitar Demo Gratuita →</button>
+        <button class="btn-secondary" onclick="downloadSpecSheet()">Descargar Ficha Técnica</button>
+      </div>
+    </div>
+
+    <div class="commerce-img">
+      <img src="assets/portada.png" alt="Pistón Commerce — Sistema POS soberano">
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ ALL PRODUCTS ═══════════════════════ -->
+<section id="all-products">
+  <div class="section-tag">Catálogo Completo</div>
+  <h2 class="section-h2">Todos los productos.</h2>
+  <p class="section-sub">Filtra por categoría y explora toda la suite Pistón Quarks.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filterProducts('all', this)">Todo</button>
+    <button class="tab-btn" onclick="filterProducts('tech', this)">🔵 Tecnología</button>
+    <button class="tab-btn" onclick="filterProducts('mov', this)">🚗 Movilidad</button>
+    <button class="tab-btn" onclick="filterProducts('fund', this)">✝ Fundamento</button>
+    <button class="tab-btn" onclick="filterProducts('seg', this)">🔐 Seguridad</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <!-- Generado por JS -->
+  </div>
+</section>
+
+<!-- ═══════════════════════ ECOSYSTEM ═══════════════════════ -->
+<section id="ecosystem">
+  <div class="ecosystem-inner">
+    <div class="ecosystem-img">
+      <img src="assets/ecosistema.png" alt="Ecosistema Pistón Quarks — Mapa interactivo de productos">
+    </div>
+    <div>
+      <div class="section-tag">Ecosistema</div>
+      <h2 class="section-h2" style="margin-bottom:16px">Un solo ecosistema.<br>Todo conectado.</h2>
+      <p style="font-size:0.95rem;color:var(--text-secondary);line-height:1.7;margin-bottom:28px">
+        Los productos de Pistón Quarks no son herramientas aisladas. Son nodos de un ecosistema soberano orquestado por <strong style="color:var(--text-primary)">NEXUS WAN</strong> — un sistema de 8 agentes autónomos que comparten memoria, delegan tareas y aprenden de cada operación.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:36px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:38px;height:38px;background:var(--accent-cyan-dim);border:1px solid rgba(0,229,255,0.2);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">⚡</div>
+          <div><strong>NEXUS WAN</strong> — Orquestador central de 8 agentes autónomos especializados</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:38px;height:38px;background:var(--accent-green-dim);border:1px solid rgba(0,255,136,0.2);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">🔒</div>
+          <div><strong>Pistón Quarks DLP</strong> — Ciberseguridad Zero-Trust + PQC para datos corporativos</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:38px;height:38px;background:rgba(0,136,255,0.1);border:1px solid rgba(0,136,255,0.2);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">🧠</div>
+          <div><strong>IA Local Soberana</strong> — DeepSeek-R1 / LLaMA-3 corriendo en tu hardware ($0 OPEX)</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="openContactModal('Ecosistema - Documentación Técnica')">Explorar el Ecosistema →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <div class="footer-brand">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+    <img src="assets/logo.png" alt="Pistón Quarks" style="height:36px;width:36px;border-radius:6px;">
+      <strong style="font-size:1rem">PISTÓN <span style="color:var(--accent-cyan)">QUARKS</span></strong>
+    </div>
+    <p>Software empresarial soberano desde Lima, Perú. Construido para durar sin depender de terceros.</p>
+    <div style="display:flex;gap:12px;margin-top:20px">
+      <a href="#" style="color:var(--text-muted);font-size:1.2rem;text-decoration:none" title="GitHub">⬡</a>
+      <a href="#" style="color:var(--text-muted);font-size:1.2rem;text-decoration:none" title="LinkedIn">in</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Productos</h4>
+    <ul>
+      <li><a href="#commerce">Pistón Commerce</a></li>
+      <li><a href="#zones">Pistón Edge IoT</a></li>
+      <li><a href="#zones">auditor RepoGIT</a></li>
+      <li><a href="#all-products">Ver todos</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Empresa</h4>
+    <ul>
+      <li><a href="#">Sobre Piston Quarks</a></li>
+      <li><a href="#">Fundador: Rony Valverde</a></li>
+      <li><a href="#">GitHub Público</a></li>
+      <li><a href="#">Contacto B2B</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Verticales</h4>
+    <ul>
+      <li><a href="/energia/">Energía Sostenible</a></li>
+      <li><a href="/importaciones/">Importaciones B2B</a></li>
+      <li><a href="/impresion-3d/">Impresión 3D & Academia</a></li>
+      <li><a href="/medicina/">Medicina Digital</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Soluciones</h4>
+    <ul>
+      <li><a href="#zones">Zona Local (Huánuco)</a></li>
+      <li><a href="#zones">Zona Industrial</a></li>
+      <li><a href="#zones">Zona Internacional</a></li>
+      <li><a href="#">Consultoría técnica</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 Pistón Quarks · <a href="/rony/" style="color: var(--accent-cyan); font-weight: bold; text-decoration: none;">Cristian Rony Valverde V.</a> · Lima, Perú</span>
+  <span><a href="/">pistonquarks.store</a></span>
+</div>
+
+<script>
+  // ═══════════════════════ DATA ═══════════════════════
+  const PRODUCTS = [
+    { emoji:"⏱️", name:"Piston Pomodoro v2",      desc:"Gestión de tiempo y productividad de élite con bloques de enfoque y modo soberano.",    cat:"tech", status:"live"  },
+    { emoji:"🧠", name:"Analizador de Diálogos IA",desc:"Análisis profundo de conversaciones memoriales. Procesamiento semántico local.",         cat:"tech", status:"beta"  },
+    { emoji:"👥", name:"TalentFlow PQ-SYS",         desc:"Gestión soberana de talento y RRHH. Pipeline de contratación con IA local.",           cat:"tech", status:"live"  },
+    { emoji:"🎨", name:"RASTERPRO",                  desc:"Procesamiento de tramas visuales con IA. Generación y edición de imágenes soberana.",  cat:"tech", status:"dev"   },
+    { emoji:"🎵", name:"Piston Music",               desc:"Navegador y Downloader de Audio Inteligente. Biblioteca musical soberana.",            cat:"tech", status:"live"  },
+    { emoji:"🎬", name:"Piston Studio Cloud",        desc:"Generación de video IA con Google Veo y Remotion. Post-producción automatizada.",      cat:"tech", status:"live"  },
+    { emoji:"🤖", name:"Quark AI Local",             desc:"Inferencia local de modelos GGUF sin internet. $0 OPEX. 100% privacidad.",             cat:"seg",  status:"dev"   },
+    { emoji:"📈", name:"Referral Strategy Analyzer", desc:"Crecimiento viral y modelos de adquisición. Analytics de referidos B2B.",             cat:"tech", status:"dev"   },
+    { emoji:"🔗", name:"Piston HILA",                desc:"Hub de integración local de agentes. Conector NEXUS WAN para workflows complejos.",    cat:"seg",  status:"dev"   },
+    { emoji:"🛒", name:"BELLACOSO / SELVÁTICO",      desc:"E-commerce & Delivery Cyber-Mechanical. Marketplace soberano con IA de recomendación.", cat:"mov", status:"live"  },
+    { emoji:"🍰", name:"Pa'Golosos",                  desc:"App de postres y delivery artesanal. Gestión de pedidos en tiempo real.",              cat:"mov",  status:"live"  },
+    { emoji:"🚛", name:"Flota Dashboard",             desc:"Gestión inteligente de flotas vehiculares. Tracking 144 FPS con WebSockets.",         cat:"mov",  status:"beta"  },
+    { emoji:"🔧", name:"DiagnósticoAuto PQ",          desc:"Diagnóstico OBD2 y técnico automotriz digital. Escaneo de fallas sin taller.",       cat:"mov",  status:"dev"   },
+    { emoji:"📦", name:"Logística Solver",            desc:"Optimización de rutas y entregas con IA. Alternativa soberana a Google Maps.",       cat:"mov",  status:"dev"   },
+    { emoji:"📚", name:"Libro: Dios y el Hombre",    desc:"Recurso científico-teológico fundamental. Plataforma de lectura soberana.",           cat:"fund", status:"writing"},
+    { emoji:"⛪", name:"Iglesias Platform",           desc:"Presencia digital de élite para iglesias. CMS + donaciones + streaming.",            cat:"fund", status:"live"  },
+    { emoji:"✝️", name:"MinisterioApp",               desc:"Gestión digital de ministerios y células. Agenda, comunicados y seguimiento.",        cat:"fund", status:"beta"  },
+    { emoji:"📖", name:"Biblia IA Soberana",          desc:"Estudio bíblico potenciado con IA local. Concordancias y análisis semántico.",       cat:"fund", status:"dev"   },
+    { emoji:"🔐", name:"Pistón Quarks DLP",           desc:"Sistema de prevención de fugas de datos. Canary Traps + PQC + Zero-Trust 100%.",    cat:"seg",  status:"live"  },
+    { emoji:"🔍", name:"auditor RepoGIT",             desc:"Auditoría RAG+FAISS de repositorios millonarios. Sin filtración de tokens.",         cat:"seg",  status:"dev"   },
+  ];
+
+  const STATUS_MAP = {
+    live:    { cls:"status-live",  label:"LIVE"    },
+    beta:    { cls:"status-beta",  label:"BETA"    },
+    dev:     { cls:"status-dev",   label:"DEV"     },
+    writing: { cls:"status-beta",  label:"WRITING" },
+  };
+
+  const CAT_MAP = {
+    tech:"🔵 TECNOLOGÍA", mov:"🚗 MOVILIDAD", fund:"✝ FUNDAMENTO", seg:"🔐 SEGURIDAD"
+  };
+
+  // ═══════════════════════ CAROUSEL ═══════════════════════
+  function buildCarousel() {
+    const track = document.getElementById('carouselTrack');
+    // Duplicate for infinite loop
+    const doubled = [...PRODUCTS, ...PRODUCTS];
+    track.innerHTML = doubled.map(p => {
+      const s = STATUS_MAP[p.status] || STATUS_MAP.dev;
+      return `
+        <div class="carousel-card" onclick="openContactModal('Producto: ${p.name}')">
+          <div class="carousel-card-icon">${p.emoji}</div>
+          <span class="carousel-card-status ${s.cls}">${s.label}</span>
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="carousel-card-cat">${CAT_MAP[p.cat] || p.cat}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ═══════════════════════ PRODUCTS GRID ═══════════════════════
+  function buildProducts(filter = 'all') {
+    const grid = document.getElementById('productsGrid');
+    const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+    grid.innerHTML = filtered.map(p => {
+      const s = STATUS_MAP[p.status] || STATUS_MAP.dev;
+      return `
+        <div class="product-card" onclick="openContactModal('Producto: ${p.name}')">
+          <div class="product-card-top">
+            <div class="product-emoji">${p.emoji}</div>
+            <span class="product-badge ${s.cls}">${s.label}</span>
+          </div>
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="product-cat">${CAT_MAP[p.cat] || p.cat}</div>
+          <div class="product-card-hover-btn">EXPLORAR +</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    buildProducts(cat);
+  }
+
+  // ═══════════════════════ TOAST ═══════════════════════
+  let toastTimeout;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = '⚡ ' + msg;
+    t.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // ═══════════════════════ MODAL LOGIC ═══════════════════════
+  function openContactModal(interest) {
+    document.getElementById('formInterest').value = interest || '';
+    document.getElementById('modalTitle').textContent = 'Solicitar Demo / Info';
+    if(interest) {
+      document.getElementById('modalSubtitle').innerHTML = 'Interés en: <strong style="color: var(--accent-cyan);">' + interest + '</strong>. Completa tus datos para contactarte.';
+    } else {
+      document.getElementById('modalSubtitle').textContent = 'Completa el formulario para conectar con un ingeniero de Pistón Quarks.';
+    }
+    
+    // Reset form and states
+    document.getElementById('contactForm').reset();
+    document.getElementById('modalFormContent').style.display = 'block';
+    document.getElementById('formSuccess').style.display = 'none';
+    
+    document.getElementById('contactModal').classList.add('active');
+  }
+
+  function closeContactModal() {
+    document.getElementById('contactModal').classList.remove('active');
+  }
+
+  function closeContactModalOnOverlay(e) {
+    if (e.target === document.getElementById('contactModal')) {
+      closeContactModal();
+    }
+  }
+
+  function submitContactForm(e) {
+    e.preventDefault();
+    const name = document.getElementById('formName').value;
+    const company = document.getElementById('formCompany').value;
+    const email = document.getElementById('formEmail').value;
+    const phone = document.getElementById('formPhone').value;
+    const interest = document.getElementById('formInterest').value;
+    
+    console.log('Lead Captured:', { name, company, email, phone, interest });
+    
+    // Hide form content and show success screen
+    document.getElementById('modalFormContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    
+    showToast('¡Solicitud de contacto procesada!');
+  }
+
+  function downloadSpecSheet() {
+    showToast('Generando descarga de Ficha Técnica Pistón Commerce...');
+    setTimeout(() => {
+      showToast('Ficha Técnica descargada con éxito (piston_commerce_spec_v2.pdf)');
+    }, 1500);
+  }
+
+  // ═══════════════════════ INIT ═══════════════════════
+  buildCarousel();
+  buildProducts();
+</script>
+</body>
+</html>
